@@ -1,19 +1,19 @@
 <template>
-  <div id="growth-chart">
-    <div class="title">
+  <div id="growth-chart" class="chart-card">
+    <div class="chart-title">
       生長曲線表
     </div>
-    <div id="chart-outer">
+    <div class="chart-body">
       <canvas id="growthcanvas"></canvas>
     </div>
-    <div id="info">
+    <div class="chart-note">
       需在水表內輸入每日之「實際體重」才能繪製資料點。
-      <!-- Ref: Fenton Preterm Growth Chart -->
     </div>
   </div>
 </template>
 <script>
 import Chart from "chart.js/auto";
+import { CENTILES, curve } from "@shared/fenton2025";
 export default {
   methods: {
     render(patientData, watermeterData) {
@@ -23,6 +23,13 @@ export default {
   }
 };
 
+const CENTILE_STYLE = {
+  3: { color: "#a6b8c4", dash: [4, 3] },
+  10: { color: "#a6b8c4", dash: [] },
+  90: { color: "#7b8f9e", dash: [] },
+  97: { color: "#7b8f9e", dash: [4, 3] }
+};
+
 let chart = {};
 let renderChart = function() {
   chart.destroy && chart.destroy();
@@ -30,93 +37,60 @@ let renderChart = function() {
   chart = new Chart(ctx, {
     type: "scatter",
     data: {
-      labels: [
-        24,
-        25,
-        26,
-        27,
-        28,
-        29,
-        30,
-        31,
-        32,
-        33,
-        34,
-        35,
-        36,
-        37,
-        38,
-        39,
-        40,
-        41,
-        42,
-        43
-      ],
       datasets: [
-        {
-          label: "10%",
-          data: percentile10,
+        ...CENTILES.map(centile => ({
+          label: centile + "%",
+          data: [],
           borderWidth: 1.5,
-          borderColor: "#6699BB",
+          borderColor: CENTILE_STYLE[centile].color,
+          borderDash: CENTILE_STYLE[centile].dash,
+          pointStyle: "line",
           fill: false,
           showLine: true,
           pointRadius: 0
-        },
-        {
-          label: "90%",
-          data: percentile90,
-          borderWidth: 1.5,
-          borderColor: "#6699BB",
-          fill: false,
-          showLine: true,
-          pointRadius: 0
-        },
+        })),
         {
           label: "patient",
           data: [],
           borderWidth: 0,
           radius: 1.5,
-          borderColor: "rgb(200, 110, 110)",
-          pointBackgroundColor: "rgb(200, 110, 110)",
+          borderColor: "#a98c8b",
+          pointBackgroundColor: "#a98c8b",
           fill: false
         }
       ]
     },
     options: {
-      maintainAspectRatio: true,
+      responsive: true,
+      maintainAspectRatio: false,
       animation: false,
       scales: {
-        yAxes: [
-          {
-            ticks: {
-              beginAtZero: false,
-              min: 0,
-              max: 4000,
-              stepSize: 500
-            }
-          }
-        ],
-        xAxes: [
-          {
-            ticks: {
-              beginAtZero: false,
-              stepSize: 2,
-              min: 22,
-              max: 44
-            }
-          }
-        ]
+        x: {
+          suggestedMin: 22,
+          suggestedMax: 44,
+          ticks: { stepSize: 2 }
+        },
+        y: {
+          min: 0,
+          suggestedMax: 5000,
+          ticks: { stepSize: 500 }
+        }
       },
       elements: {
         line: {
           tension: 0.5
         }
       },
-      tooltips: {
-        enabled: false
-      },
-      legend: {
-        display: false
+      plugins: {
+        tooltip: { enabled: false },
+        title: { display: false, text: "未填性別", color: "#a98c8b" },
+        legend: {
+          labels: {
+            usePointStyle: true,
+            filter: (item, data) =>
+              item.text === "patient" || data.datasets[item.datasetIndex].data.length > 0
+          }
+        }
       },
       spanGaps: true,
       hover: { mode: null }
@@ -127,6 +101,13 @@ let updateChart = function(patientData, watermeterData) {
   if (!chart.data) {
     return;
   }
+  let sex = patientData.gender;
+  let hasSex = sex === "male" || sex === "female";
+  CENTILES.forEach(centile => {
+    chart.data.datasets.find(x => x.label == centile + "%").data = hasSex ? curve(sex, centile) : [];
+  });
+  chart.options.plugins.title.display = !hasSex;
+
   let birthdate = patientData.birthdate;
   let gaWeek = patientData.ga_week;
   let gaDay = patientData.ga_day;
@@ -143,59 +124,8 @@ let updateChart = function(patientData, watermeterData) {
   chart.data.datasets.find(x => x.label == "patient").data = data;
   chart.update();
 };
-let percentile10 = [
-  { x: 24, y: 520 },
-  { x: 25, y: 600 },
-  { x: 27.5, y: 800 },
-  { x: 30, y: 1000 },
-  { x: 31, y: 1100 },
-  { x: 32, y: 1200 },
-  { x: 33, y: 1350 },
-  { x: 35, y: 1800 },
-  { x: 36, y: 1950 },
-  { x: 38, y: 2300 },
-  { x: 39, y: 2450 },
-  { x: 40, y: 2600 },
-  { x: 42, y: 2750 }
-];
-let percentile90 = [
-  { x: 24, y: 1280 },
-  { x: 25, y: 1300 },
-  { x: 27, y: 1400 },
-  { x: 28, y: 1520 },
-  { x: 29, y: 1610 },
-  { x: 30, y: 1780 },
-  { x: 31, y: 1950 },
-  { x: 32, y: 2150 },
-  { x: 33, y: 2500 },
-  { x: 34, y: 2800 },
-  { x: 35, y: 3100 },
-  { x: 36, y: 3300 },
-  { x: 37, y: 3420 },
-  { x: 38, y: 3580 },
-  { x: 39, y: 3680 },
-  { x: 40, y: 3750 },
-  { x: 42, y: 3900 }
-];
 </script>
 
 <style lang="scss" scoped>
-#growth-chart {
-  text-align: center;
-  .title {
-    font-size: 1.2em;
-    font-weight: 700;
-    margin-bottom: 20px;
-  }
-  #chart-outer {
-    width: 100%;
-    height: 100%;
-  }
-  #info {
-    padding-top: 10px;
-    color: hsl(212, 27%, 50%);
-    font-size: 0.8rem;
-    padding-bottom: 10px;
-  }
-}
+@import "./chart-card.scss";
 </style>

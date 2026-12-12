@@ -1,0 +1,22 @@
+# 由 nightly-reboot.timer 每天 03:00 觸發，重新開機整台 VM。
+#
+# 安裝（需要 root）：
+#   sudo cp deploy/nightly-reboot.{service,timer} /etc/systemd/system/
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now nightly-reboot.timer
+#
+# 確認排程：
+#   systemctl list-timers nightly-reboot.timer
+#
+# 停用：
+#   sudo systemctl disable --now nightly-reboot.timer
+#
+# 只想「有需要時才重開」的話，把下面 [Unit] 段的 ConditionPathExists 取消註解。
+
+[Unit]
+Description=每日 03:00 例行重新開機
+
+[Service]
+Type=oneshot
+
+ExecStart=/usr/bin/systemctl reboot

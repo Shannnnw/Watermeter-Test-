@@ -1,0 +1,40 @@
+# 去識別化頁五張統計圖的產圖批次。由 watermeter-figures.timer 每天觸發。
+#
+# 安裝：
+#   sudo cp deploy/watermeter-figures.{service,timer} /etc/systemd/system/
+#   sudo systemctl daemon-reload && sudo systemctl enable --now watermeter-figures.timer
+#
+# 安裝前先確認 Rscript 的路徑（`which Rscript`）與下面的 ExecStart 一致，
+# 以及 User= 是實際擁有專案目錄的帳號。
+#
+# 跑的是這兩步，中間失敗就不會繼續：
+#   node server/scripts/exportFigureData.js   → var/figures/analysis.csv + monthly.csv
+#   Rscript analysis/figures.R                → var/figures/figures.json
+
+[Unit]
+Description=WaterMeter 去識別化頁統計圖產圖批次
+After=network.target mysql.service
+
+[Service]
+Type=oneshot
+
+User=shannn
+Group=shannn
+
+WorkingDirectory=/opt/watermeter
+
+ExecStart=/usr/bin/node server/scripts/exportFigureData.js
+ExecStart=/usr/bin/Rscript analysis/figures.R
+
+TimeoutStartSec=900
+
+Environment=NODE_ENV=production
+
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+
+ProtectSystem=strict
+ReadWritePaths=/opt/watermeter/var

@@ -1,0 +1,43 @@
+.chart-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  height: 100%;
+  text-align: center;
+  background-color: var(--m-panel);
+  border: 1px solid var(--m-border-soft);
+  border-radius: 6px;
+  padding: 8px 10px;
+  box-sizing: border-box;
+
+  .chart-title {
+    flex: 0 0 auto;
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1.4;
+    margin-bottom: 6px;
+  }
+
+  .chart-body {
+    position: relative;
+    flex: 1 1 0;
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+
+    > canvas {
+      display: block;
+    }
+  }
+
+  .chart-note {
+    flex: 0 0 auto;
+    padding-top: 8px;
+    color: var(--m-blue-ink);
+    font-size: 0.8rem;
+    line-height: 1.5;
+    min-height: calc(3em + 8px);
+    overflow: hidden;
+  }
+}

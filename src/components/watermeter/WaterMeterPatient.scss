@@ -23,6 +23,10 @@
   align-content: stretch;
 }
 
+.patient-tracker.chart-mode {
+  flex: 0 0 auto;
+}
+
 #patient-data {
   width: 240px;
   border-right: 1px solid lightgrey;
@@ -32,10 +36,10 @@
     padding-left: 10px;
     padding-right: 10px;
     border: none;
-    background: rgb(206, 215, 228);
+    background: var(--m-blue-pale);
 
     &:hover {
-      background: rgb(178, 193, 214)
+      background: var(--m-blue-soft)
     }
 
     cursor: pointer;
@@ -54,22 +58,22 @@
       margin-right: 5px;
       border-radius: 10px;
       padding: 3px 15px 3px 15px;
-      background: rgb(236, 236, 236);
+      background: var(--m-surface-alt);
       cursor: pointer;
       user-select: none;
       transition: all 0.25s;
     }
 
     .gender-button:hover {
-      box-shadow: 0 0 50px hsla(0, 0, 100, 0.3) inset;
+      box-shadow: 0 0 50px hsla(0, 0%, 100%, 0.3) inset;
     }
 
     .gender-button.male {
-      background: rgb(197, 221, 236);
+      background: var(--m-blue-pale);
     }
 
     .gender-button.female {
-      background: rgb(236, 218, 231);
+      background: var(--m-rose-pale);
     }
   }
 }
@@ -82,7 +86,7 @@
 
 .first-col-width {
   width: 140px;
-  background-color: rgb(224, 234, 241);
+  background-color: var(--m-blue-pale);
 }
 
 .col-width {
@@ -120,7 +124,7 @@ textarea {
     text-decoration: none !important;
     padding: 0px 2px 0px 4px;
     transition: all 0.2s;
-    background-color: #f4f4ff;
+    background-color: var(--m-surface);
     border-radius: 6px;
 
     .titles {
@@ -132,10 +136,26 @@ textarea {
         font-size:1.3em;
         margin-right:5px;
       }
+      .btn-close {
+        float: right;
+        width: 1em;
+        height: 1em;
+        padding: 0.2em;
+        margin-top: 6px;
+        background-size: 0.6em;
+        opacity: 0.4;
+        &:hover {
+          opacity: 0.9;
+        }
+      }
     }
 
     .badges {
       padding: 0px;
+      .badge {
+        --bs-badge-padding-x: 0.4em;
+        --bs-badge-padding-y: 0.25em;
+      }
     }
   }
 }
@@ -144,10 +164,10 @@ textarea {
   padding: 0px;
   margin-right: 5px;
   border: none;
-  background: rgb(208, 221, 240);
+  background: var(--m-blue-pale);
 
   &:hover {
-    background: rgb(178, 193, 214)
+    background: var(--m-blue-soft)
   }
 
   transition: all 0.2s;
@@ -225,7 +245,7 @@ textarea {
 }
 
 .text-light-grey {
-  color: rgb(180, 180, 180);
+  color: var(--m-ink-faint);
 }
 
 .changed {
@@ -252,13 +272,13 @@ input.form-control{
     width: 100px;
     border-radius: 5px;
     padding: 5px;
-    background-color: rgb(144, 188, 224);
+    background-color: var(--m-blue);
     border: none;
     outline: none;
     cursor: pointer;
 
     &:hover {
-      background-color: rgb(120, 166, 219);
+      background-color: var(--m-blue-deep);
     }
 
     transition: all 0.2s;
@@ -270,46 +290,27 @@ input.form-control{
   display: flex;
   flex-direction: row;
   align-items: stretch;
-
-  .chart-col-left {
-    flex: 1 0 200px;
-    align-self: center;
-    padding: 0px 5px 0px 5px;
-
-    #growth-chart {
-      .title {
-        font-size: 1.2em;
-        font-weight: 700;
-        margin-bottom: 20px;
-        text-align: center;
-      }
-
-      #chart-outer {
-        width: 100%;
-        height: 100%;
-      }
-
-      #info {
-        padding-top: 10px;
-        color: hsl(212, 27%, 50%);
-        text-align: center;
-        font-size: 0.8rem;
-        padding-bottom: 10px;
-      }
-    }
-  }
+  gap: 10px;
+  padding: 5px;
+  box-sizing: border-box;
+  white-space: normal;
 
   .chart-col-right {
-    flex: 1 0 200px;
-    padding: 0px 5px 0px 5px;
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 0;
     display: flex;
     flex-direction: column;
-    justify-content: space-around;
     align-items: stretch;
+  }
 
-    .chart {
-      text-align: center;
-    }
+  .chart-col-right > * {
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+
+  .chart-col-right > * + * {
+    margin-top: 10px;
   }
 }
 
@@ -320,10 +321,38 @@ input.form-control{
 
 ::-webkit-scrollbar-thumb {
   border-radius: 5px;
-  background-color: rgba(225, 225, 225, 0.8);
+  background-color: var(--m-blue);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--m-blue-deep);
 }
 
 ::-webkit-scrollbar-track {
   border-radius: 5px;
-  background-color: rgba(255, 255, 255, 0.5);
+  background-color: var(--m-surface-alt);
+}
+
+.birth-weight-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  color: var(--m-ink);
+  padding: 0;
+}
+.birth-weight-unknown {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  user-select: none;
+  input[type="checkbox"] {
+    margin: 0;
+  }
+}
+.birth-weight-badge {
+  background-color: var(--m-blue-soft);
+  color: var(--m-blue-ink);
+  font-weight: 600;
 }

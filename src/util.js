@@ -39,6 +39,22 @@ export default {
     let now = yyyy + '-' + mm + '-' + dd
     return now
   },
+  getBirthWeightClass: function (grams) {
+    let value = Number(grams)
+    if (!value || value <= 0) {
+      return ''
+    }
+    if (value < 1000) {
+      return 'ELBW'
+    }
+    if (value < 1500) {
+      return 'VLBW'
+    }
+    if (value < 2500) {
+      return 'LBW'
+    }
+    return 'normal BW'
+  },
   getCGA: function (currentDate, birthdate, gaWeek, gaDay) {
     if (
       !birthdate ||

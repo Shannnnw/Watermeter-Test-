@@ -1,11 +1,12 @@
 <template>
-  <div id="volume-chart">
-    <div class="title">
+  <div id="volume-chart" class="chart-card">
+    <div class="chart-title">
       水量表(ml/kg/d)
     </div>
-    <div class="chart-outer">
+    <div class="chart-body">
       <canvas id="volumecanvas"></canvas>
     </div>
+    <div class="chart-note"></div>
   </div>
 </template>
 <script>
@@ -24,40 +25,37 @@ let chart = {};
 let renderChart = function() {
   chart.destroy && chart.destroy();
   var ctx = document.getElementById("volumecanvas");
-  ctx.height = 180;
   chart = new Chart(ctx, {
     type: "bar",
     data: {},
     options: {
-      responsive: false,
-      maintainAspectRatio: true,
+      responsive: true,
+      maintainAspectRatio: false,
       animation: {
         duration: 200
       },
-      tooltips: {
-        mode: "index",
-        intersect: false
-      },
-      responsive: true,
-      legend: {
-        position: "right"
-      },
       scales: {
-        xAxes: [
-          {
-            stacked: true
+        x: { stacked: true },
+        y: {
+          stacked: true,
+          min: 0,
+          suggestedMax: 200,
+          ticks: { stepSize: 25 }
+        }
+      },
+      plugins: {
+        tooltip: {
+          mode: "index",
+          intersect: false
+        },
+        legend: {
+          position: "top",
+          labels: {
+            boxWidth: 12,
+            boxHeight: 12,
+            padding: 12
           }
-        ],
-        yAxes: [
-          {
-            stacked: true,
-            ticks: {
-              max: 200,
-              min: 0,
-              stepsize: 25
-            }
-          }
-        ]
+        }
       }
     }
   });
@@ -72,12 +70,12 @@ let updateChart = function(patientData, watermeterData) {
       {
         label: "IV",
         data: [],
-        backgroundColor: "#6898d6"
+        backgroundColor: "#8fa5b8"
       },
       {
         label: "Feed",
         data: [],
-        backgroundColor: "#d3cba0"
+        backgroundColor: "#c4ac8a"
       }
     ]
   };
@@ -109,18 +107,5 @@ let updateChart = function(patientData, watermeterData) {
 </script>
 
 <style lang="scss" scoped>
-#volume-chart {
-  text-align: center;
-  .title {
-    font-size: 1em;
-    font-weight: 700;
-  }
-  .chart-outer {
-    width: 100%;
-    height: 100%;
-  }
-}
-test {
-  color: #6898d6;
-}
+@import "./chart-card.scss";
 </style>

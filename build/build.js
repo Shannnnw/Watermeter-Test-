@@ -5,18 +5,68 @@ process.env.NODE_ENV = 'production'
 
 const oraImport = require('ora')
 const ora = oraImport.default || oraImport
-const { rimrafSync } = require('rimraf')
+const fs = require('fs')
 const path = require('path')
+const { setTimeout: sleep } = require('timers/promises')
 const chalkImport = require('chalk')
 const chalk = chalkImport.default || chalkImport
 const webpack = require('webpack')
 const config = require('../config')
 const webpackConfig = require('./webpack.prod.conf')
 
-const spinner = ora('building for production...')
+const assetsDir = path.join(config.build.assetsRoot, config.build.assetsSubDirectory)
+const staleGraceMs = 5000
+
+function staleEntries(dir, keep) {
+  return fs.readdirSync(dir, { withFileTypes: true }).flatMap(entry => {
+    const entryPath = path.join(dir, entry.name)
+    if (keep.has(entryPath)) {
+      return []
+    }
+    if (entry.isDirectory() && [...keep].some(file => file.startsWith(entryPath + path.sep))) {
+      return staleEntries(entryPath, keep)
+    }
+    return [entryPath]
+  })
+}
+
+webpackConfig.plugins.push({
+  apply(compiler) {
+    const outputFs = compiler.outputFileSystem
+    let newIndex
+
+    compiler.outputFileSystem = Object.create(outputFs, {
+      writeFile: {
+        value: (file, data, callback) => {
+          if (file !== config.build.index) {
+            return outputFs.writeFile(file, data, callback)
+          }
+          newIndex = data
+          callback()
+        }
+      }
+    })
+
+    compiler.hooks.afterEmit.tapPromise('WriteIndexLast', async compilation => {
+      if (newIndex !== undefined) {
+        const tmp = config.build.index + '.tmp'
+        fs.writeFileSync(tmp, newIndex)
+        fs.renameSync(tmp, config.build.index)
+      }
+
+      const keep = new Set(compilation.getAssets().map(asset => path.join(config.build.assetsRoot, asset.name)))
+      const stale = staleEntries(assetsDir, keep)
+      if (stale.length > 0) {
+        await sleep(staleGraceMs)
+        stale.forEach(entry => fs.rmSync(entry, { recursive: true, force: true }))
+      }
+    })
+  }
+})
+
+const spinner = ora('building for production :D')
 spinner.start()
 
-rimrafSync(path.join(config.build.assetsRoot, config.build.assetsSubDirectory))
 webpack(webpackConfig, (err, stats) => {
     spinner.stop()
     if (err) throw err
@@ -34,8 +84,4 @@ webpack(webpackConfig, (err, stats) => {
     }
 
     console.log(chalk.cyan('  Build complete.\n'))
-    console.log(chalk.yellow(
-      '  Tip: built files are meant to be served over an HTTP server.\n' +
-      '  Opening index.html over file:// won\'t work.\n'
-    ))
   })

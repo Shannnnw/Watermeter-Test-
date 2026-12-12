@@ -1,6 +1,28 @@
-import $ from "jquery";
-import $$ from "jquery-mousewheel";
 import Chart from 'chart.js/auto';
+import { CENTILES, curve, percentile as fentonPercentile } from '@shared/fenton2025';
+
+function floorTo(value, precision) {
+  const number = Number(value);
+  if (!Number.isFinite(number)) {
+    return NaN;
+  }
+  if (!precision) {
+    return Math.floor(number);
+  }
+  let pair = (String(number) + 'e').split('e');
+  const shifted = Math.floor(Number(pair[0] + 'e' + (Number(pair[1]) + precision)));
+  pair = (String(shifted) + 'e').split('e');
+  return Number(pair[0] + 'e' + (Number(pair[1]) - precision));
+}
+
+function findLastIndex(array, predicate) {
+  for (let index = array.length - 1; index >= 0; index -= 1) {
+    if (predicate(array[index])) {
+      return index;
+    }
+  }
+  return -1;
+}
 
 export default {
   name: "StandBy",
@@ -32,6 +54,7 @@ export default {
         survanta: false,
       },
       endo: endo,
+      sex: "female",
       gawk: 28,
       gaday: 0,
       bw: 1000,
@@ -43,56 +66,20 @@ export default {
       let gawk = this.gawk;
       let gaday = this.gaday;
       let ga = Number(gawk) + Number(gaday) / 7;
-      updateChart(bw, ga);
+      updateChart(bw, ga, this.sex);
       return bw;
     },
     percentile: function () {
-      let bw = this.bw;
-      let gawk = this.gawk;
-      let gaday = this.gaday;
-      let ga = Number(gawk) + Number(gaday) / 7;
-
-      let reversePercentile10 = JSON.parse(JSON.stringify(percentile10));
-      reversePercentile10.reverse();
-      let percentile10lower = reversePercentile10.find(d => d.x <= ga)
-      if (!percentile10lower) { percentile10lower = percentile10[0] }
-      let percentile10upper = percentile10.find(d => d.x > ga)
-      if (!percentile10upper) { percentile10upper = reversePercentile10[0] }
-
-      let percentile10_interpolation = percentile10upper.x - percentile10lower.x == 0 ?
-        percentile10lower.y :
-        (percentile10upper.y - percentile10lower.y)
-        * (ga - percentile10lower.x)
-        / (percentile10upper.x - percentile10lower.x) + percentile10lower.y
-
-      let reversePercentile90 = JSON.parse(JSON.stringify(percentile90));
-      reversePercentile90.reverse();
-      let percentile90lower = reversePercentile90.find(d => d.x <= ga)
-      if (!percentile90lower) { percentile90lower = percentile90[0] }
-      let percentile90upper = percentile90.find(d => d.x > ga)
-      if (!percentile90upper) { percentile90upper = reversePercentile90[0] }
-      let percentile90_interpolation = percentile90upper.x - percentile90lower.x == 0 ?
-        percentile90lower.y :
-        (percentile90upper.y - percentile90lower.y)
-        * (ga - percentile90lower.x)
-        / (percentile90upper.x - percentile90lower.x) + percentile90lower.y
-
-      let percentile = (bw - percentile10_interpolation)
-        / (percentile90_interpolation - percentile10_interpolation) * 0.8 + 0.1
-      if (percentile < 0.1) {
-        return "<10"
-      } else if (percentile > 0.9) {
-        return ">90"
-      }
-      return Math.round(percentile * 100, 1);
+      let ga = Number(this.gawk) + Number(this.gaday) / 7;
+      return fentonPercentile(this.sex, ga, this.bw);
     },
     endoDepth: function () {
       let bw = this.bw / 1000;
       let gawk = this.gawk;
       endo = this.endo;
       endo.forEach(e => e.selected = [false, false, false]);
-      let ga_index = _.findLastIndex(endo, x => x.ga_lower <= gawk)
-      let bw_index = _.findLastIndex(endo, x => x.bw_lower <= bw)
+      let ga_index = findLastIndex(endo, x => x.ga_lower <= gawk)
+      let bw_index = findLastIndex(endo, x => x.bw_lower <= bw)
       if (ga_index < 0) { ga_index = 0 }
       if (bw_index < 0) { bw_index = 0 }
       let start = ga_index < bw_index ? ga_index : bw_index;
@@ -114,43 +101,43 @@ export default {
     },
     epi_iv: function () {
       let bw = this.bw;
-      return _.floor(bw * 0.3 / 1000, 1)
+      return floorTo(bw * 0.3 / 1000, 1)
     },
     epi_et: function () {
       let bw = this.bw;
-      return _.floor(bw / 1000, 1)
+      return floorTo(bw / 1000, 1)
     },
     bica: function () {
       let bw = this.bw;
-      return _.floor(bw / 1000, 1)
+      return floorTo(bw / 1000, 1)
     },
     ns: function () {
       let bw = this.bw;
-      return _.floor(bw / 1000 * 10, 1)
+      return floorTo(bw / 1000 * 10, 1)
     },
     survanta: function () {
       let bw = this.bw;
-      return _.floor(bw / 1000 * 2, 1)
+      return floorTo(bw / 1000 * 2, 1)
     },
     ampicillin: function () {
       let bw = this.bw / 1000;
-      return _.floor(_.round(bw / 5 * 100) * 5, 1)
+      return floorTo(Math.round(bw / 5 * 100) * 5, 1)
     },
     claforan: function () {
       let bw = this.bw / 1000;
-      return _.floor(_.round(bw / 5 * 50) * 5, 1)
+      return floorTo(Math.round(bw / 5 * 50) * 5, 1)
     },
     fentanyl_lower: function () {
       let bw = this.bw / 1000;
-      return Math.max(_.floor(bw / 8, 1), 0.1)
+      return Math.max(floorTo(bw / 8, 1), 0.1)
     },
     dormicum_lower: function () {
       let bw = this.bw / 1000;
-      return Math.max(_.floor(bw / 8.33, 1), 0.1)
+      return Math.max(floorTo(bw / 8.33, 1), 0.1)
     },
     dopamine_dilute: function () {
       let bw = this.bw / 1000;
-      return _.floor(bw * 20 * 60 * 10 / 1000, 1)
+      return floorTo(bw * 20 * 60 * 10 / 1000, 1)
     }
 
   },
@@ -158,52 +145,44 @@ export default {
 
   },
   mounted() {
-    $('input[type="number"]').on('mousewheel', function (e) { })
     let bw = this.bw;
     let ga = Number(this.gawk) + Number(this.gaday) / 7;
-    renderChart(bw, ga);
+    renderChart(bw, ga, this.sex);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => {
+        if (chart && chart.resize) {
+          chart.resize();
+        }
+      });
+    }
   }
 };
 let chart = {};
-let updateChart = function (bw, ga) {
+let updateChart = function (bw, ga, sex) {
   if (!chart.data) { return; }
+  CENTILES.forEach(centile => {
+    chart.data.datasets.find(x => x.label == centile + "%").data = curve(sex, centile)
+  })
   chart.data.datasets.find(x => x.label == "patient").data = [{ x: ga, y: bw }]
   chart.update();
 }
 
-let percentile10 = [{ x: 24, y: 520 }, { x: 25, y: 600 }, { x: 27.5, y: 800 }, { x: 30, y: 1000 }
-  , { x: 31, y: 1100 }, { x: 32, y: 1200 }, { x: 33, y: 1350 }, { x: 35, y: 1800 }
-  , { x: 36, y: 1950 }, { x: 38, y: 2300 }, { x: 39, y: 2450 }, { x: 40, y: 2600 }
-  , { x: 42, y: 2750 }
-]
-let percentile90 = [{ x: 24, y: 1280 }, { x: 25, y: 1300 }, { x: 27, y: 1400 }, { x: 28, y: 1520 },
-{ x: 29, y: 1610 }, { x: 30, y: 1780 }, { x: 31, y: 1950 }, { x: 32, y: 2150 }, { x: 33, y: 2500 },
-{ x: 34, y: 2800 }, { x: 35, y: 3100 }, { x: 36, y: 3300 }, { x: 37, y: 3420 }, { x: 38, y: 3580 },
-{ x: 39, y: 3680 }, { x: 40, y: 3750 }, { x: 42, y: 3900 }
-]
-let renderChart = function (bw, ga) {
+let renderChart = function (bw, ga, sex) {
   var ctx = document.getElementById("bwchart");
   chart = new Chart(ctx, {
     type: 'scatter',
     data: {
-      labels: [24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43],
-      datasets: [{
-        label: '10%',
-        data: percentile10,
+      datasets: [...CENTILES.map(centile => ({
+        label: centile + '%',
+        data: curve(sex, centile),
         borderWidth: 1,
         borderColor: "#99BB99",
+        borderDash: centile == 3 || centile == 97 ? [4, 3] : [],
+        pointStyle: "line",
         fill: false,
         showLine: true,
         pointRadius: 0
-      }, {
-        label: '90%',
-        data: percentile90,
-        borderWidth: 1,
-        borderColor: "#99BB99",
-        fill: false,
-        showLine: true,
-        pointRadius: 0
-      }, {
+      })), {
         label: 'patient',
         data: [{ x: ga, y: bw }],
         borderWidth: 1,
@@ -212,42 +191,30 @@ let renderChart = function (bw, ga) {
       },],
     },
     options: {
+      responsive: true,
       maintainAspectRatio: false,
       scales: {
-        yAxes: [{
-          ticks: {
-            beginAtZero: false,
-            min: 0,
-            max: 4000,
-            stepSize: 500
-          }
-        }],
-        xAxes: [{
-          ticks: {
-            beginAtZero: false,
-            stepSize: 2,
-            min: 22,
-            max: 44
-          }
-        }]
+        x: {
+          suggestedMin: 22,
+          suggestedMax: 44,
+          ticks: { stepSize: 2 }
+        },
+        y: {
+          min: 0,
+          suggestedMax: 5000,
+          ticks: { stepSize: 500 }
+        }
       },
       elements: {
         line: {
           tension: 0.5
         }
       },
-      tooltips: {
-        enabled: false
-      },
-      legend: {
-        onClick: (e) => e.stopPropagation(),
-        position: "right",
-        labels: {
-          filter: function (item, chart) {
-            // Logic to remove a particular legend item goes here
-            // return !item.text.includes('patient');
-            return false;
-          }
+      plugins: {
+        tooltip: { enabled: false },
+        legend: {
+          onClick: (e) => e.stopPropagation(),
+          labels: { usePointStyle: true, boxWidth: 12, boxHeight: 12, padding: 12 }
         }
       },
       spanGaps: true,

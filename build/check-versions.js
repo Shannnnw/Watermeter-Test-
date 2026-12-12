@@ -1,5 +1,6 @@
 'use strict'
-const chalk = require('chalk')
+const chalkImport = require('chalk')
+const chalk = chalkImport.default || chalkImport
 const semver = require('semver')
 const packageConfig = require('../package.json')
 const shell = require('shelljs')
@@ -40,7 +41,7 @@ module.exports = function () {
 
   if (warnings.length) {
     console.log('')
-    console.log(chalk.yellow('To use this template, you must update following to modules:'))
+    console.log(chalk.yellow('Please update the following before building (see "engines" in package.json):'))
     console.log()
 
     for (let i = 0; i < warnings.length; i++) {

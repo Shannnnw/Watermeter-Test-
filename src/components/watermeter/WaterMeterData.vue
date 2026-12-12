@@ -8,12 +8,10 @@
           id="dateinput"
           class="input-group input-group-sm  tooltip-container"
         >
-          <div class="input-group-prepend">
-            <span
-              class="input-group-text"
-              id="inputGroup-sizing-sm"
-            >日期</span>
-          </div>
+          <span
+            class="input-group-text"
+            id="inputGroup-sizing-sm"
+          >日期</span>
           <input
             type="date"
             max="9999-12-31"
@@ -31,12 +29,10 @@
           id="bwinput"
           class="input-group input-group-sm tooltip-container"
         >
-          <div class="input-group-prepend">
-            <span
-              class="input-group-text"
-              id="inputGroup-sizing-sm"
-            >計算體重(g)</span>
-          </div>
+          <span
+            class="input-group-text"
+            id="inputGroup-sizing-sm"
+          >計算體重(g)</span>
           <input
             :class="{'input-error':!waterMeterData.bw||waterMeterData.bw==0,'input-warn':waterMeterData.bw>0&&waterMeterData.bw<400,'input-ok':waterMeterData.bw>=400}"
             type="number"
@@ -56,12 +52,10 @@
           id="bwinput"
           class="input-group input-group-sm tooltip-container"
         >
-          <div class="input-group-prepend">
-            <span
-              class="input-group-text"
-              id="inputGroup-sizing-sm"
-            >實際體重(g)</span>
-          </div>
+          <span
+            class="input-group-text"
+            id="inputGroup-sizing-sm"
+          >實際體重(g)</span>
           <input
             :class="{'input-warn':!waterMeterData.bw_measure||waterMeterData.bw_measure<400,'input-ok':waterMeterData.bw_measure>=400}"
             placeholder=""
@@ -79,12 +73,10 @@
           id="noteinput"
           class="input-group input-group-sm"
         >
-          <div class="input-group-prepend">
-            <span
-              class="input-group-text"
-              id="inputGroup-sizing-sm"
-            >附註</span>
-          </div>
+          <span
+            class="input-group-text"
+            id="inputGroup-sizing-sm"
+          >附註</span>
           <input
             type="text"
             class="form-control"
@@ -121,8 +113,8 @@
         >返回</button>
 
       </div>
-      <div class=" row d-flex ">
-        <small class="ml-auto pr-3 ">last update: {{lastUpdate}} by {{updateBy}}</small>
+      <div class="last-update">
+        <small>last update: {{lastUpdate}} by {{updateBy}}</small>
       </div>
     </div>
     <watermeter-table
@@ -131,18 +123,26 @@
       :wm="waterMeterData.wm"
       :pn="waterMeterData.pn"
       :temp="temp"
+      :patient="currentPatient"
+      :record="waterMeterData"
+      :patient-key="$route.params.pkey"
+      :record-key="$route.params.dkey"
     > </watermeter-table>
   </div>
 </template>
 
 <script>
-import firebase from 'firebase/compat/app'
-import 'firebase/compat/auth'
-import 'firebase/compat/database'
 import util from "@/util";
 import WaterMeterTable from "./WaterMeterTable";
-import $ from "jquery";
-let database;
+import { getCurrentUserId, isReadOnlyUser } from "@/services/authService";
+import {
+  addWaterMeterData,
+  isVersionConflict,
+  refreshPatients,
+  updateWaterMeterData
+} from "@/services/watermeterService";
+import { confirmDialog } from "@/services/confirmDialog";
+import { fillBolusRoutes } from "@shared/drugs";
 export default {
   name: "watermeterData",
   components: {
@@ -171,6 +171,7 @@ export default {
       },
       lastUpdate: "",
       updateBy: "",
+      baseVersion: null,
     };
   },
   methods: {
@@ -200,28 +201,32 @@ export default {
         waterMeterData.active;
       vm.lastUpdate = waterMeterData.lastUpdate;
       vm.updateBy = waterMeterData.updateBy;
+      vm.baseVersion = waterMeterData.version;
+    },
+    reloadFromServer() {
+      let vm = this;
+      return refreshPatients().then(function () {
+        vm.loadWaterMeterData();
+        vm.$nextTick(function () {
+          vm.$refs.wmtable.renderContVol();
+          vm.$refs.wmtable.renderBolusVol();
+          vm.$refs.wmtable.renderFeed();
+        });
+      });
     },
     save() {
       let vm = this;
-      let currentUser = firebase.auth().currentUser.email.split("@")[0];
-      if (currentUser == "phar.vghtpe") {
+      let currentUser = getCurrentUserId();
+      if (isReadOnlyUser()) {
         alert("您的帳號無儲存/修改權限!");
         return;
       }
-      database = firebase.database();
-
-      let saveRef = database.ref(
-        "/watermeter/" +
-          this.$route.params.pkey +
-          "/watermeterData/" +
-          this.$route.params.dkey
-      );
-      //陣列資料會先存至temp
       let waterMeterData = vm.waterMeterData;
       waterMeterData.wm.continuousVolume = vm.temp.continuousVolume;
       waterMeterData.wm.bolusVolume = vm.temp.bolusVolume;
+      waterMeterData.wm.feedVolume = vm.temp.feedVolume;
 
-      saveRef.update({
+      let saved = {
         date: waterMeterData.date,
         bw: waterMeterData.bw,
         bw_measure: waterMeterData.bw_measure,
@@ -231,9 +236,50 @@ export default {
         pn: waterMeterData.pn,
         lastUpdate: util.getNow(),
         updateBy: currentUser,
-      });
+      };
 
-      vm.loadWaterMeterData();
+      let pkey = this.$route.params.pkey;
+      let dkey = this.$route.params.dkey;
+      let persist = function (baseVersion) {
+        return updateWaterMeterData(pkey, dkey, saved, baseVersion);
+      };
+
+      persist(vm.baseVersion)
+        .catch(function (error) {
+          if (!isVersionConflict(error)) {
+            throw error;
+          }
+          return confirmDialog("此筆已被他人修改，是否覆蓋？").then(function (overwrite) {
+            if (overwrite) {
+              return persist(null);
+            }
+            return vm.reloadFromServer().then(function () {
+              return null;
+            });
+          });
+        })
+        .then(function (result) {
+          if (!result) {
+            return;
+          }
+          vm.baseVersion = result.version;
+          vm.waterMeterImage.date = saved.date;
+          vm.waterMeterImage.bw = saved.bw;
+          vm.waterMeterImage.bw_measure = saved.bw_measure;
+          vm.waterMeterImage.note = saved.note;
+          vm.waterMeterImage.active = saved.active;
+          Object.keys(saved.wm).forEach(function (key) {
+            vm.waterMeterImage.wm[key] = saved.wm[key];
+          });
+          Object.keys(saved.pn).forEach(function (key) {
+            vm.waterMeterImage.pn[key] = saved.pn[key];
+          });
+          vm.lastUpdate = saved.lastUpdate;
+          vm.updateBy = saved.updateBy;
+        })
+        .catch(function (error) {
+          alert("儲存失敗：" + (error.message || "，請重試或聯繫維護者"));
+        });
     },
     discardChange() {
       let vm = this;
@@ -249,32 +295,50 @@ export default {
       });
       vm.$refs.wmtable.renderContVol();
       vm.$refs.wmtable.renderBolusVol();
+      vm.$refs.wmtable.renderFeed();
       vm.waterMeterData.active = vm.waterMeterImage.active;
     },
     copyData() {
       let vm = this;
-      let currentUser = firebase.auth().currentUser.email.split("@")[0];
-      if (currentUser == "phar.vghtpe") {
+      let currentUser = getCurrentUserId();
+      if (isReadOnlyUser()) {
         alert("您的帳號無儲存/修改權限!");
         return;
       }
-      database = firebase.database();
-      let PatientRef = database.ref(
-        "/watermeter/" + vm.$route.params.pkey + "/watermeterData/"
-      );
 
       let newInstance = JSON.parse(JSON.stringify(vm.waterMeterData));
       newInstance.updateBy = currentUser;
       newInstance.date = util.getToday();
       newInstance.lastUpdate = util.getNow();
-      let newID = PatientRef.push(newInstance);
-      vm.$router.replace(newID.key);
+      newInstance.wm.bolusVolume = vm.bolusWithRoutes(newInstance.wm.bolusVolume);
+      addWaterMeterData(vm.$route.params.pkey, newInstance).then(newID => {
+        vm.$router.replace(
+          "/watermeter/pkey/" + vm.$route.params.pkey + "/dkey/" + newID.key
+        );
+      });
+    },
+    bolusWithRoutes(bolusVolume) {
+      let rows;
+      try {
+        rows = JSON.parse(bolusVolume || "[]");
+      } catch (error) {
+        return bolusVolume;
+      }
+      if (!Array.isArray(rows) || !rows.length) {
+        return bolusVolume;
+      }
+      return JSON.stringify(fillBolusRoutes(rows));
     },
     returnPatient() {
       window.location.href = "#/watermeter/pkey/" + this.$route.params.pkey;
     },
     getToday() {
       return util.getToday();
+    },
+  },
+  computed: {
+    currentPatient() {
+      return this.$store.getters.currentPatient || {};
     },
   },
   watch: {
@@ -294,6 +358,9 @@ export default {
 </script>
 
 <style scoped lang="scss">
+.container {
+  max-width: none;
+}
 #active-btn {
   width: 90px;
 }
@@ -306,6 +373,9 @@ export default {
 }
 .flex-grow {
   flex: 1 0;
+}
+.last-update {
+  padding-left: 30px;
 }
 #controller {
   display: flex;
@@ -341,10 +411,10 @@ input.form-control {
   border-bottom-right-radius: 3px !important;
 }
 .input-ok {
-  background-color: rgb(220, 240, 200);
+  background-color: var(--m-sage-pale);
 }
 .input-ok:focus {
-  border-color: rgb(200, 240, 200);
+  border-color: var(--m-sage);
   box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.075),
     0 0 8px rgba(46, 90, 24, 0.6);
   outline: 0 none;
@@ -373,14 +443,14 @@ input.form-control {
 .tooltip-container .tooltiptext,
 .tooltip-container .tooltiptext-notshow {
   visibility: hidden;
-  background-color: rgb(44, 138, 0);
+  background-color: var(--m-sage-deep);
   color: #fff;
   text-align: left;
   padding-left: 3px;
   padding-right: 3px;
   padding-top: 0px;
   padding-bottom: 0px;
-  border-radius: 6px;
+  border-radius: 6px !important;
   font-size: 0.8em;
   white-space: nowrap;
   /* Position the tooltip text */
@@ -388,7 +458,7 @@ input.form-control {
   z-index: 1000;
   bottom: 95%;
   left: 50%;
-  margin-left: -60px;
+  margin-left: -60px !important;
   /* Fade in tooltip */
   opacity: 0;
   transition: opacity 0.3s;
@@ -402,14 +472,14 @@ input.form-control {
   }
 }
 .snap-button {
-  background-color: rgb(49, 107, 134) !important;
+  background-color: var(--m-blue-ink) !important;
   pointer-events: all !important;
   color: #fff !important;
   bottom: 100% !important;
 }
 .no-arrow {
   bottom: -75% !important;
-  background-color: #555 !important;
+  background-color: var(--m-ink) !important;
   color: #fff !important;
 }
 .showtooltip {
@@ -432,7 +502,7 @@ input.form-control {
   margin-left: -5px;
   border-width: 5px;
   border-style: solid;
-  border-color: rgb(44, 138, 0) transparent transparent transparent;
+  border-color: var(--m-sage-deep) transparent transparent transparent;
 }
 
 /* Show the tooltip text when you mouse over the tooltip container */
