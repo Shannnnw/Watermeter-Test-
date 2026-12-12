@@ -1,0 +1,2836 @@
+{
+ "_comment": "由 server/scripts/exportNutritionData.js 從資料庫產生，不要手改。資料庫是主檔，見 database/migrations/003-formula-composition.sql",
+ "generatedAt": "2026-08-26",
+ "nutrients": [
+  {
+   "key": "energy_kcal",
+   "nameEn": "Energy",
+   "nameZh": "熱量",
+   "unit": "kcal",
+   "category": "energy",
+   "order": 10
+  },
+  {
+   "key": "energy_kj",
+   "nameEn": "Energy",
+   "nameZh": "熱量",
+   "unit": "kJ",
+   "category": "energy",
+   "order": 20
+  },
+  {
+   "key": "protein",
+   "nameEn": "Protein",
+   "nameZh": "蛋白質",
+   "unit": "g",
+   "category": "macronutrient",
+   "order": 30
+  },
+  {
+   "key": "fat",
+   "nameEn": "Fat",
+   "nameZh": "脂肪",
+   "unit": "g",
+   "category": "macronutrient",
+   "order": 40
+  },
+  {
+   "key": "carbohydrate",
+   "nameEn": "Carbohydrate",
+   "nameZh": "碳水化合物",
+   "unit": "g",
+   "category": "macronutrient",
+   "order": 50
+  },
+  {
+   "key": "water",
+   "nameEn": "Water",
+   "nameZh": "水分",
+   "unit": "g",
+   "category": "macronutrient",
+   "order": 60
+  },
+  {
+   "key": "ash",
+   "nameEn": "Ash",
+   "nameZh": "灰分",
+   "unit": "g",
+   "category": "macronutrient",
+   "order": 70
+  },
+  {
+   "key": "whey",
+   "nameEn": "Whey protein",
+   "nameZh": "乳清蛋白",
+   "unit": "g",
+   "category": "protein_detail",
+   "order": 80
+  },
+  {
+   "key": "casein",
+   "nameEn": "Casein",
+   "nameZh": "酪蛋白",
+   "unit": "g",
+   "category": "protein_detail",
+   "order": 90
+  },
+  {
+   "key": "saturated_fat",
+   "nameEn": "Saturated fat",
+   "nameZh": "飽和脂肪",
+   "unit": "g",
+   "category": "fat_detail",
+   "order": 100
+  },
+  {
+   "key": "trans_fat",
+   "nameEn": "Trans fat",
+   "nameZh": "反式脂肪",
+   "unit": "g",
+   "category": "fat_detail",
+   "order": 110
+  },
+  {
+   "key": "mufa",
+   "nameEn": "Monounsaturated fat",
+   "nameZh": "單元不飽和脂肪",
+   "unit": "g",
+   "category": "fat_detail",
+   "order": 120
+  },
+  {
+   "key": "pufa",
+   "nameEn": "Polyunsaturated fat",
+   "nameZh": "多元不飽和脂肪",
+   "unit": "g",
+   "category": "fat_detail",
+   "order": 130
+  },
+  {
+   "key": "linoleic_acid",
+   "nameEn": "Linoleic acid (LA)",
+   "nameZh": "亞麻油酸",
+   "unit": "mg",
+   "category": "fat_detail",
+   "order": 140
+  },
+  {
+   "key": "la_percent_fat",
+   "nameEn": "Linoleic acid (C18:2 n-6)",
+   "nameZh": "亞麻油酸",
+   "unit": "% of fat",
+   "category": "fat_detail",
+   "order": 141
+  },
+  {
+   "key": "alpha_linolenic_acid",
+   "nameEn": "alpha-Linolenic acid (ALA)",
+   "nameZh": "次亞麻油酸",
+   "unit": "mg",
+   "category": "fat_detail",
+   "order": 150
+  },
+  {
+   "key": "ala_percent_fat",
+   "nameEn": "alpha-Linolenic acid (C18:3 n-3)",
+   "nameZh": "次亞麻油酸",
+   "unit": "% of fat",
+   "category": "fat_detail",
+   "order": 151
+  },
+  {
+   "key": "ara",
+   "nameEn": "Arachidonic acid (ARA)",
+   "nameZh": "花生四烯酸",
+   "unit": "mg",
+   "category": "fat_detail",
+   "order": 160
+  },
+  {
+   "key": "ara_percent_fat",
+   "nameEn": "Arachidonic acid (C20:4 n-6)",
+   "nameZh": "花生四烯酸",
+   "unit": "% of fat",
+   "category": "fat_detail",
+   "order": 161
+  },
+  {
+   "key": "epa_percent_fat",
+   "nameEn": "Eicosapentaenoic acid (C20:5 n-3)",
+   "nameZh": "二十碳五烯酸",
+   "unit": "% of fat",
+   "category": "fat_detail",
+   "order": 165
+  },
+  {
+   "key": "dha",
+   "nameEn": "Docosahexaenoic acid (DHA)",
+   "nameZh": "二十二碳六烯酸",
+   "unit": "mg",
+   "category": "fat_detail",
+   "order": 170
+  },
+  {
+   "key": "dha_percent_fat",
+   "nameEn": "Docosahexaenoic acid (C22:6 n-3)",
+   "nameZh": "二十二碳六烯酸",
+   "unit": "% of fat",
+   "category": "fat_detail",
+   "order": 171
+  },
+  {
+   "key": "mct_percent",
+   "nameEn": "Medium chain triglycerides",
+   "nameZh": "中鏈三酸甘油酯",
+   "unit": "%",
+   "category": "fat_detail",
+   "order": 180
+  },
+  {
+   "key": "sn2_palmitate",
+   "nameEn": "sn-2 palmitate",
+   "nameZh": "sn-2 棕櫚酸",
+   "unit": "mg",
+   "category": "fat_detail",
+   "order": 190
+  },
+  {
+   "key": "sugars",
+   "nameEn": "Sugars",
+   "nameZh": "糖",
+   "unit": "g",
+   "category": "carbohydrate_detail",
+   "order": 200
+  },
+  {
+   "key": "lactose",
+   "nameEn": "Lactose",
+   "nameZh": "乳糖",
+   "unit": "g",
+   "category": "carbohydrate_detail",
+   "order": 210
+  },
+  {
+   "key": "fibre",
+   "nameEn": "Fibre",
+   "nameZh": "膳食纖維",
+   "unit": "g",
+   "category": "carbohydrate_detail",
+   "order": 220
+  },
+  {
+   "key": "sodium",
+   "nameEn": "Sodium",
+   "nameZh": "鈉",
+   "unit": "mg",
+   "category": "mineral",
+   "order": 300
+  },
+  {
+   "key": "potassium",
+   "nameEn": "Potassium",
+   "nameZh": "鉀",
+   "unit": "mg",
+   "category": "mineral",
+   "order": 310
+  },
+  {
+   "key": "chloride",
+   "nameEn": "Chloride",
+   "nameZh": "氯",
+   "unit": "mg",
+   "category": "mineral",
+   "order": 320
+  },
+  {
+   "key": "calcium",
+   "nameEn": "Calcium",
+   "nameZh": "鈣",
+   "unit": "mg",
+   "category": "mineral",
+   "order": 330
+  },
+  {
+   "key": "phosphorus",
+   "nameEn": "Phosphorus",
+   "nameZh": "磷",
+   "unit": "mg",
+   "category": "mineral",
+   "order": 340
+  },
+  {
+   "key": "magnesium",
+   "nameEn": "Magnesium",
+   "nameZh": "鎂",
+   "unit": "mg",
+   "category": "mineral",
+   "order": 350
+  },
+  {
+   "key": "iron",
+   "nameEn": "Iron",
+   "nameZh": "鐵",
+   "unit": "mg",
+   "category": "mineral",
+   "order": 360
+  },
+  {
+   "key": "zinc",
+   "nameEn": "Zinc",
+   "nameZh": "鋅",
+   "unit": "mg",
+   "category": "mineral",
+   "order": 370
+  },
+  {
+   "key": "copper",
+   "nameEn": "Copper",
+   "nameZh": "銅",
+   "unit": "ug",
+   "category": "mineral",
+   "order": 380
+  },
+  {
+   "key": "manganese",
+   "nameEn": "Manganese",
+   "nameZh": "錳",
+   "unit": "ug",
+   "category": "mineral",
+   "order": 390
+  },
+  {
+   "key": "iodine",
+   "nameEn": "Iodine",
+   "nameZh": "碘",
+   "unit": "ug",
+   "category": "mineral",
+   "order": 400
+  },
+  {
+   "key": "selenium",
+   "nameEn": "Selenium",
+   "nameZh": "硒",
+   "unit": "ug",
+   "category": "mineral",
+   "order": 410
+  },
+  {
+   "key": "fluoride",
+   "nameEn": "Fluoride",
+   "nameZh": "氟",
+   "unit": "mg",
+   "category": "mineral",
+   "order": 420
+  },
+  {
+   "key": "chromium",
+   "nameEn": "Chromium",
+   "nameZh": "鉻",
+   "unit": "ug",
+   "category": "mineral",
+   "order": 430
+  },
+  {
+   "key": "molybdenum",
+   "nameEn": "Molybdenum",
+   "nameZh": "鉬",
+   "unit": "ug",
+   "category": "mineral",
+   "order": 440
+  },
+  {
+   "key": "vitamin_a",
+   "nameEn": "Vitamin A",
+   "nameZh": "維生素A",
+   "unit": "ug RE",
+   "category": "vitamin",
+   "order": 500
+  },
+  {
+   "key": "vitamin_a_iu",
+   "nameEn": "Vitamin A",
+   "nameZh": "維生素A",
+   "unit": "IU",
+   "category": "vitamin",
+   "order": 505
+  },
+  {
+   "key": "vitamin_d",
+   "nameEn": "Vitamin D",
+   "nameZh": "維生素D",
+   "unit": "ug",
+   "category": "vitamin",
+   "order": 510
+  },
+  {
+   "key": "vitamin_d_iu",
+   "nameEn": "Vitamin D",
+   "nameZh": "維生素D",
+   "unit": "IU",
+   "category": "vitamin",
+   "order": 515
+  },
+  {
+   "key": "vitamin_e",
+   "nameEn": "Vitamin E",
+   "nameZh": "維生素E",
+   "unit": "mg a-TE",
+   "category": "vitamin",
+   "order": 520
+  },
+  {
+   "key": "vitamin_e_iu",
+   "nameEn": "Vitamin E",
+   "nameZh": "維生素E",
+   "unit": "IU",
+   "category": "vitamin",
+   "order": 525
+  },
+  {
+   "key": "vitamin_k",
+   "nameEn": "Vitamin K",
+   "nameZh": "維生素K",
+   "unit": "ug",
+   "category": "vitamin",
+   "order": 530
+  },
+  {
+   "key": "vitamin_c",
+   "nameEn": "Vitamin C",
+   "nameZh": "維生素C",
+   "unit": "mg",
+   "category": "vitamin",
+   "order": 540
+  },
+  {
+   "key": "vitamin_b1",
+   "nameEn": "Thiamin (B1)",
+   "nameZh": "維生素B1",
+   "unit": "ug",
+   "category": "vitamin",
+   "order": 550
+  },
+  {
+   "key": "vitamin_b2",
+   "nameEn": "Riboflavin (B2)",
+   "nameZh": "維生素B2",
+   "unit": "ug",
+   "category": "vitamin",
+   "order": 560
+  },
+  {
+   "key": "niacin",
+   "nameEn": "Niacin",
+   "nameZh": "菸鹼素",
+   "unit": "mg",
+   "category": "vitamin",
+   "order": 570
+  },
+  {
+   "key": "vitamin_b6",
+   "nameEn": "Vitamin B6",
+   "nameZh": "維生素B6",
+   "unit": "ug",
+   "category": "vitamin",
+   "order": 580
+  },
+  {
+   "key": "folate",
+   "nameEn": "Folate",
+   "nameZh": "葉酸鹽",
+   "unit": "ug",
+   "category": "vitamin",
+   "order": 590
+  },
+  {
+   "key": "folic_acid",
+   "nameEn": "Folic acid",
+   "nameZh": "葉酸",
+   "unit": "ug",
+   "category": "vitamin",
+   "order": 595
+  },
+  {
+   "key": "vitamin_b12",
+   "nameEn": "Vitamin B12",
+   "nameZh": "維生素B12",
+   "unit": "ug",
+   "category": "vitamin",
+   "order": 600
+  },
+  {
+   "key": "pantothenic_acid",
+   "nameEn": "Pantothenic acid",
+   "nameZh": "泛酸",
+   "unit": "mg",
+   "category": "vitamin",
+   "order": 610
+  },
+  {
+   "key": "biotin",
+   "nameEn": "Biotin",
+   "nameZh": "生物素",
+   "unit": "ug",
+   "category": "vitamin",
+   "order": 620
+  },
+  {
+   "key": "choline",
+   "nameEn": "Choline",
+   "nameZh": "膽鹼",
+   "unit": "mg",
+   "category": "other_nutrient",
+   "order": 700
+  },
+  {
+   "key": "inositol",
+   "nameEn": "Inositol",
+   "nameZh": "肌醇",
+   "unit": "mg",
+   "category": "other_nutrient",
+   "order": 710
+  },
+  {
+   "key": "taurine",
+   "nameEn": "Taurine",
+   "nameZh": "牛磺酸",
+   "unit": "mg",
+   "category": "other_nutrient",
+   "order": 720
+  },
+  {
+   "key": "carnitine",
+   "nameEn": "L-Carnitine",
+   "nameZh": "左旋肉鹼",
+   "unit": "mg",
+   "category": "other_nutrient",
+   "order": 730
+  },
+  {
+   "key": "nucleotides",
+   "nameEn": "Nucleotides",
+   "nameZh": "核苷酸",
+   "unit": "mg",
+   "category": "other_nutrient",
+   "order": 740
+  },
+  {
+   "key": "osmolality",
+   "nameEn": "Osmolality",
+   "nameZh": "滲透壓",
+   "unit": "mOsm/kg H2O",
+   "category": "physical",
+   "order": 800
+  },
+  {
+   "key": "osmolarity",
+   "nameEn": "Osmolarity",
+   "nameZh": "滲透濃度",
+   "unit": "mOsm/L",
+   "category": "physical",
+   "order": 810
+  },
+  {
+   "key": "prsl",
+   "nameEn": "Potential renal solute load",
+   "nameZh": "腎溶質負荷",
+   "unit": "mOsm/L",
+   "category": "physical",
+   "order": 820
+  },
+  {
+   "key": "ca_p_ratio",
+   "nameEn": "Calcium to phosphorus ratio",
+   "nameZh": "鈣磷比",
+   "unit": "ratio",
+   "category": "physical",
+   "order": 830
+  },
+  {
+   "key": "la_ala_ratio",
+   "nameEn": "LA to ALA ratio",
+   "nameZh": "亞麻油酸/次亞麻油酸比",
+   "unit": "ratio",
+   "category": "physical",
+   "order": 840
+  }
+ ],
+ "products": [
+  {
+   "key": "bm_early",
+   "label": "BM(early)",
+   "type": "human_milk",
+   "inUse": false,
+   "verified": true,
+   "sourceNote": "MILQ study (superseded 2026-08-26 by the three-stage reference)",
+   "sourceUrl": "https://pubmed.ncbi.nlm.nih.gov/41167834",
+   "values": {
+    "per_100ml": {
+     "energy_kcal": {
+      "value": 66.5,
+      "qualifier": "exact"
+     },
+     "protein": {
+      "value": 1.24,
+      "qualifier": "exact"
+     }
+    }
+   }
+  },
+  {
+   "key": "bm_mature",
+   "label": "BM(mature)",
+   "type": "human_milk",
+   "inUse": false,
+   "verified": true,
+   "sourceNote": "MILQ study (superseded 2026-08-26 by the three-stage reference)",
+   "sourceUrl": "https://pubmed.ncbi.nlm.nih.gov/41167834",
+   "values": {
+    "per_100ml": {
+     "energy_kcal": {
+      "value": 60,
+      "qualifier": "exact"
+     },
+     "protein": {
+      "value": 0.78,
+      "qualifier": "exact"
+     }
+    }
+   }
+  },
+  {
+   "key": "prenan1",
+   "label": "PreNAN1",
+   "type": "formula",
+   "inUse": true,
+   "verified": true,
+   "sourceNote": "Product label photograph (ward, 2026-08-26)",
+   "sourceUrl": "",
+   "values": {
+    "per_100ml": {
+     "energy_kcal": {
+      "value": 80.1,
+      "qualifier": "exact"
+     },
+     "protein": {
+      "value": 2.9,
+      "qualifier": "exact"
+     },
+     "fat": {
+      "value": 4,
+      "qualifier": "exact"
+     },
+     "saturated_fat": {
+      "value": 1.8,
+      "qualifier": "exact"
+     },
+     "trans_fat": {
+      "value": 0,
+      "qualifier": "exact"
+     },
+     "linoleic_acid": {
+      "value": 562,
+      "qualifier": "exact"
+     },
+     "alpha_linolenic_acid": {
+      "value": 73,
+      "qualifier": "exact"
+     },
+     "carbohydrate": {
+      "value": 8.1,
+      "qualifier": "exact"
+     },
+     "sugars": {
+      "value": 3.7,
+      "qualifier": "exact"
+     },
+     "sodium": {
+      "value": 51,
+      "qualifier": "exact"
+     },
+     "water": {
+      "value": 87,
+      "qualifier": "exact"
+     },
+     "vitamin_a": {
+      "value": 370,
+      "qualifier": "exact"
+     },
+     "vitamin_d": {
+      "value": 3.7,
+      "qualifier": "exact"
+     },
+     "vitamin_e": {
+      "value": 3.6,
+      "qualifier": "exact"
+     },
+     "vitamin_k": {
+      "value": 6.4,
+      "qualifier": "exact"
+     },
+     "vitamin_c": {
+      "value": 21,
+      "qualifier": "exact"
+     },
+     "vitamin_b1": {
+      "value": 135,
+      "qualifier": "exact"
+     },
+     "vitamin_b2": {
+      "value": 198,
+      "qualifier": "exact"
+     },
+     "vitamin_b6": {
+      "value": 94,
+      "qualifier": "exact"
+     },
+     "vitamin_b12": {
+      "value": 0.23,
+      "qualifier": "exact"
+     },
+     "niacin": {
+      "value": 1.6,
+      "qualifier": "exact"
+     },
+     "folic_acid": {
+      "value": 40.6,
+      "qualifier": "exact"
+     },
+     "pantothenic_acid": {
+      "value": 0.8,
+      "qualifier": "exact"
+     },
+     "biotin": {
+      "value": 3.95,
+      "qualifier": "exact"
+     },
+     "choline": {
+      "value": 18.7,
+      "qualifier": "exact"
+     },
+     "inositol": {
+      "value": 19.8,
+      "qualifier": "exact"
+     },
+     "carnitine": {
+      "value": 2.1,
+      "qualifier": "exact"
+     },
+     "ash": {
+      "value": 0.6,
+      "qualifier": "exact"
+     },
+     "iron": {
+      "value": 1.8,
+      "qualifier": "exact"
+     },
+     "calcium": {
+      "value": 116,
+      "qualifier": "exact"
+     },
+     "phosphorus": {
+      "value": 77,
+      "qualifier": "exact"
+     },
+     "magnesium": {
+      "value": 8.3,
+      "qualifier": "exact"
+     },
+     "zinc": {
+      "value": 1.2,
+      "qualifier": "exact"
+     },
+     "copper": {
+      "value": 83,
+      "qualifier": "exact"
+     },
+     "manganese": {
+      "value": 12.5,
+      "qualifier": "exact"
+     },
+     "iodine": {
+      "value": 28.1,
+      "qualifier": "exact"
+     },
+     "potassium": {
+      "value": 120,
+      "qualifier": "exact"
+     },
+     "chloride": {
+      "value": 75.9,
+      "qualifier": "exact"
+     },
+     "selenium": {
+      "value": 4.47,
+      "qualifier": "exact"
+     },
+     "nucleotides": {
+      "value": 2.4,
+      "qualifier": "exact"
+     },
+     "taurine": {
+      "value": 6.3,
+      "qualifier": "exact"
+     },
+     "ara": {
+      "value": 14.6,
+      "qualifier": "exact"
+     },
+     "dha": {
+      "value": 14.6,
+      "qualifier": "exact"
+     },
+     "la_ala_ratio": {
+      "value": 7.7,
+      "qualifier": "exact"
+     },
+     "ca_p_ratio": {
+      "value": 1.5,
+      "qualifier": "exact"
+     }
+    }
+   }
+  },
+  {
+   "key": "prenan2",
+   "label": "PreNAN2",
+   "type": "formula",
+   "inUse": true,
+   "verified": true,
+   "sourceNote": "Product label photograph (ward, 2026-08-26)",
+   "sourceUrl": "",
+   "values": {
+    "per_100ml": {
+     "energy_kcal": {
+      "value": 73,
+      "qualifier": "exact"
+     },
+     "protein": {
+      "value": 2,
+      "qualifier": "exact"
+     },
+     "fat": {
+      "value": 3.7,
+      "qualifier": "exact"
+     },
+     "saturated_fat": {
+      "value": 1,
+      "qualifier": "exact"
+     },
+     "trans_fat": {
+      "value": 0,
+      "qualifier": "exact"
+     },
+     "linoleic_acid": {
+      "value": 576,
+      "qualifier": "exact"
+     },
+     "alpha_linolenic_acid": {
+      "value": 71,
+      "qualifier": "exact"
+     },
+     "carbohydrate": {
+      "value": 7.8,
+      "qualifier": "exact"
+     },
+     "sugars": {
+      "value": 5.5,
+      "qualifier": "exact"
+     },
+     "lactose": {
+      "value": 5.3,
+      "qualifier": "exact"
+     },
+     "sodium": {
+      "value": 35,
+      "qualifier": "exact"
+     },
+     "water": {
+      "value": 90,
+      "qualifier": "exact"
+     },
+     "vitamin_a": {
+      "value": 97,
+      "qualifier": "exact"
+     },
+     "vitamin_d": {
+      "value": 1.1,
+      "qualifier": "exact"
+     },
+     "vitamin_e": {
+      "value": 1.7,
+      "qualifier": "exact"
+     },
+     "vitamin_k": {
+      "value": 7.2,
+      "qualifier": "exact"
+     },
+     "vitamin_c": {
+      "value": 13,
+      "qualifier": "exact"
+     },
+     "vitamin_b1": {
+      "value": 115,
+      "qualifier": "exact"
+     },
+     "vitamin_b2": {
+      "value": 187,
+      "qualifier": "exact"
+     },
+     "vitamin_b6": {
+      "value": 85,
+      "qualifier": "exact"
+     },
+     "vitamin_b12": {
+      "value": 0.2,
+      "qualifier": "exact"
+     },
+     "niacin": {
+      "value": 0.8,
+      "qualifier": "exact"
+     },
+     "folic_acid": {
+      "value": 14,
+      "qualifier": "exact"
+     },
+     "pantothenic_acid": {
+      "value": 0.8,
+      "qualifier": "exact"
+     },
+     "biotin": {
+      "value": 2.3,
+      "qualifier": "exact"
+     },
+     "choline": {
+      "value": 14,
+      "qualifier": "exact"
+     },
+     "inositol": {
+      "value": 14,
+      "qualifier": "exact"
+     },
+     "carnitine": {
+      "value": 1.3,
+      "qualifier": "exact"
+     },
+     "ash": {
+      "value": 0.5,
+      "qualifier": "exact"
+     },
+     "iron": {
+      "value": 0.8,
+      "qualifier": "exact"
+     },
+     "calcium": {
+      "value": 80,
+      "qualifier": "exact"
+     },
+     "phosphorus": {
+      "value": 48,
+      "qualifier": "exact"
+     },
+     "magnesium": {
+      "value": 8.5,
+      "qualifier": "exact"
+     },
+     "zinc": {
+      "value": 0.8,
+      "qualifier": "exact"
+     },
+     "copper": {
+      "value": 56,
+      "qualifier": "exact"
+     },
+     "manganese": {
+      "value": 12,
+      "qualifier": "exact"
+     },
+     "iodine": {
+      "value": 15,
+      "qualifier": "exact"
+     },
+     "potassium": {
+      "value": 77,
+      "qualifier": "exact"
+     },
+     "chloride": {
+      "value": 48,
+      "qualifier": "exact"
+     },
+     "selenium": {
+      "value": 2.9,
+      "qualifier": "exact"
+     },
+     "nucleotides": {
+      "value": 2.5,
+      "qualifier": "exact"
+     },
+     "taurine": {
+      "value": 5.5,
+      "qualifier": "exact"
+     },
+     "ara": {
+      "value": 13,
+      "qualifier": "exact"
+     },
+     "dha": {
+      "value": 13,
+      "qualifier": "exact"
+     }
+    }
+   }
+  },
+  {
+   "key": "illuma_lbw",
+   "label": "Illuma LBW",
+   "type": "formula",
+   "inUse": true,
+   "verified": true,
+   "sourceNote": "Product label photograph (ward, 2026-08-26)",
+   "sourceUrl": "",
+   "values": {
+    "per_100ml": {
+     "energy_kcal": {
+      "value": 80,
+      "qualifier": "exact"
+     },
+     "protein": {
+      "value": 2.9,
+      "qualifier": "exact"
+     },
+     "fat": {
+      "value": 3.8,
+      "qualifier": "exact"
+     },
+     "ara": {
+      "value": 20.8,
+      "qualifier": "exact"
+     },
+     "dha": {
+      "value": 19.8,
+      "qualifier": "exact"
+     },
+     "saturated_fat": {
+      "value": 1.6,
+      "qualifier": "exact"
+     },
+     "trans_fat": {
+      "value": 0,
+      "qualifier": "exact"
+     },
+     "linoleic_acid": {
+      "value": 656,
+      "qualifier": "exact"
+     },
+     "alpha_linolenic_acid": {
+      "value": 52,
+      "qualifier": "exact"
+     },
+     "sn2_palmitate": {
+      "value": 115,
+      "qualifier": "exact"
+     },
+     "carbohydrate": {
+      "value": 8.6,
+      "qualifier": "exact"
+     },
+     "sugars": {
+      "value": 5.6,
+      "qualifier": "exact"
+     },
+     "vitamin_a": {
+      "value": 365,
+      "qualifier": "exact"
+     },
+     "vitamin_d": {
+      "value": 3.86,
+      "qualifier": "exact"
+     },
+     "vitamin_e": {
+      "value": 3.86,
+      "qualifier": "exact"
+     },
+     "vitamin_k": {
+      "value": 9.07,
+      "qualifier": "exact"
+     },
+     "vitamin_b1": {
+      "value": 135,
+      "qualifier": "exact"
+     },
+     "vitamin_b2": {
+      "value": 177,
+      "qualifier": "exact"
+     },
+     "vitamin_b6": {
+      "value": 94,
+      "qualifier": "exact"
+     },
+     "vitamin_b12": {
+      "value": 0.26,
+      "qualifier": "exact"
+     },
+     "vitamin_c": {
+      "value": 15.6,
+      "qualifier": "exact"
+     },
+     "niacin": {
+      "value": 2.08,
+      "qualifier": "exact"
+     },
+     "folic_acid": {
+      "value": 36,
+      "qualifier": "exact"
+     },
+     "pantothenic_acid": {
+      "value": 0.7,
+      "qualifier": "exact"
+     },
+     "biotin": {
+      "value": 5.5,
+      "qualifier": "exact"
+     },
+     "choline": {
+      "value": 20.8,
+      "qualifier": "exact"
+     },
+     "inositol": {
+      "value": 19,
+      "qualifier": "exact"
+     },
+     "calcium": {
+      "value": 108,
+      "qualifier": "exact"
+     },
+     "phosphorus": {
+      "value": 76,
+      "qualifier": "exact"
+     },
+     "magnesium": {
+      "value": 7.7,
+      "qualifier": "exact"
+     },
+     "iron": {
+      "value": 1.8,
+      "qualifier": "exact"
+     },
+     "zinc": {
+      "value": 1.3,
+      "qualifier": "exact"
+     },
+     "manganese": {
+      "value": 5.2,
+      "qualifier": "exact"
+     },
+     "copper": {
+      "value": 89,
+      "qualifier": "exact"
+     },
+     "iodine": {
+      "value": 20.9,
+      "qualifier": "exact"
+     },
+     "sodium": {
+      "value": 55,
+      "qualifier": "exact"
+     },
+     "potassium": {
+      "value": 104,
+      "qualifier": "exact"
+     },
+     "chloride": {
+      "value": 78,
+      "qualifier": "exact"
+     },
+     "selenium": {
+      "value": 4.6,
+      "qualifier": "exact"
+     },
+     "taurine": {
+      "value": 6.3,
+      "qualifier": "exact"
+     },
+     "carnitine": {
+      "value": 2.8,
+      "qualifier": "exact"
+     }
+    }
+   }
+  },
+  {
+   "key": "alfare",
+   "label": "Alfare",
+   "type": "formula",
+   "inUse": true,
+   "verified": true,
+   "sourceNote": "VGHTPE genetic counselling centre, standard 15% dilution",
+   "sourceUrl": "https://wd.vghtpe.gov.tw/gcc/Fpage.action?muid=1920&fid=1498",
+   "values": {
+    "per_100ml": {
+     "energy_kcal": {
+      "value": 72,
+      "qualifier": "exact"
+     },
+     "energy_kj": {
+      "value": 300,
+      "qualifier": "exact"
+     },
+     "fat": {
+      "value": 3.58,
+      "qualifier": "exact"
+     },
+     "linoleic_acid": {
+      "value": 440,
+      "qualifier": "exact"
+     },
+     "alpha_linolenic_acid": {
+      "value": 46.5,
+      "qualifier": "exact"
+     },
+     "protein": {
+      "value": 2.46,
+      "qualifier": "exact"
+     },
+     "carbohydrate": {
+      "value": 7.75,
+      "qualifier": "exact"
+     },
+     "ash": {
+      "value": 0.42,
+      "qualifier": "exact"
+     },
+     "water": {
+      "value": 90.5,
+      "qualifier": "exact"
+     },
+     "vitamin_a_iu": {
+      "value": 250,
+      "qualifier": "exact"
+     },
+     "vitamin_a": {
+      "value": 75,
+      "qualifier": "exact"
+     },
+     "vitamin_d_iu": {
+      "value": 43,
+      "qualifier": "exact"
+     },
+     "vitamin_d": {
+      "value": 1.1,
+      "qualifier": "exact"
+     },
+     "vitamin_e_iu": {
+      "value": 0.86,
+      "qualifier": "exact"
+     },
+     "vitamin_k": {
+      "value": 5.7,
+      "qualifier": "exact"
+     },
+     "vitamin_c": {
+      "value": 7.2,
+      "qualifier": "exact"
+     },
+     "vitamin_b1": {
+      "value": 50,
+      "qualifier": "exact"
+     },
+     "vitamin_b2": {
+      "value": 110,
+      "qualifier": "exact"
+     },
+     "niacin": {
+      "value": 0.72,
+      "qualifier": "exact"
+     },
+     "vitamin_b6": {
+      "value": 54,
+      "qualifier": "exact"
+     },
+     "folic_acid": {
+      "value": 6.5,
+      "qualifier": "exact"
+     },
+     "pantothenic_acid": {
+      "value": 0.32,
+      "qualifier": "exact"
+     },
+     "vitamin_b12": {
+      "value": 0.22,
+      "qualifier": "exact"
+     },
+     "biotin": {
+      "value": 1.6,
+      "qualifier": "exact"
+     },
+     "choline": {
+      "value": 7.2,
+      "qualifier": "exact"
+     },
+     "inositol": {
+      "value": 3.6,
+      "qualifier": "exact"
+     },
+     "taurine": {
+      "value": 5.7,
+      "qualifier": "exact"
+     },
+     "carnitine": {
+      "value": 1.1,
+      "qualifier": "exact"
+     },
+     "sodium": {
+      "value": 39,
+      "qualifier": "exact"
+     },
+     "potassium": {
+      "value": 89,
+      "qualifier": "exact"
+     },
+     "chloride": {
+      "value": 75,
+      "qualifier": "exact"
+     },
+     "calcium": {
+      "value": 60,
+      "qualifier": "exact"
+     },
+     "phosphorus": {
+      "value": 35,
+      "qualifier": "exact"
+     },
+     "magnesium": {
+      "value": 9,
+      "qualifier": "exact"
+     },
+     "iron": {
+      "value": 0.86,
+      "qualifier": "exact"
+     },
+     "iodine": {
+      "value": 11,
+      "qualifier": "exact"
+     },
+     "copper": {
+      "value": 43,
+      "qualifier": "exact"
+     },
+     "zinc": {
+      "value": 0.54,
+      "qualifier": "exact"
+     },
+     "manganese": {
+      "value": 4,
+      "qualifier": "exact"
+     },
+     "selenium": {
+      "value": 1.1,
+      "qualifier": "exact"
+     },
+     "osmolarity": {
+      "value": 200,
+      "qualifier": "exact"
+     },
+     "mct_percent": {
+      "value": 48,
+      "qualifier": "exact"
+     }
+    }
+   }
+  },
+  {
+   "key": "nutramigen",
+   "label": "Nutramigen",
+   "type": "formula",
+   "inUse": true,
+   "verified": true,
+   "sourceNote": "Mead Johnson Canada product handbook (Nov 2024), Nutramigen A+ with LGG",
+   "sourceUrl": "",
+   "values": {
+    "per_100ml": {
+     "energy_kcal": {
+      "value": 68,
+      "qualifier": "exact"
+     },
+     "energy_kj": {
+      "value": 280,
+      "qualifier": "exact"
+     },
+     "protein": {
+      "value": 1.9,
+      "qualifier": "exact"
+     },
+     "carbohydrate": {
+      "value": 7,
+      "qualifier": "exact"
+     },
+     "fat": {
+      "value": 3.6,
+      "qualifier": "exact"
+     },
+     "linoleic_acid": {
+      "value": 500,
+      "qualifier": "exact"
+     },
+     "alpha_linolenic_acid": {
+      "value": 50,
+      "qualifier": "exact"
+     },
+     "ara": {
+      "value": 17,
+      "qualifier": "exact"
+     },
+     "dha": {
+      "value": 12,
+      "qualifier": "exact"
+     },
+     "calcium": {
+      "value": 64,
+      "qualifier": "exact"
+     },
+     "phosphorus": {
+      "value": 35,
+      "qualifier": "exact"
+     },
+     "magnesium": {
+      "value": 5.4,
+      "qualifier": "exact"
+     },
+     "iron": {
+      "value": 1.22,
+      "qualifier": "exact"
+     },
+     "zinc": {
+      "value": 0.68,
+      "qualifier": "exact"
+     },
+     "manganese": {
+      "value": 17,
+      "qualifier": "exact"
+     },
+     "copper": {
+      "value": 51,
+      "qualifier": "exact"
+     },
+     "iodine": {
+      "value": 10.2,
+      "qualifier": "exact"
+     },
+     "selenium": {
+      "value": 1.9,
+      "qualifier": "exact"
+     },
+     "sodium": {
+      "value": 32,
+      "qualifier": "exact"
+     },
+     "potassium": {
+      "value": 75,
+      "qualifier": "exact"
+     },
+     "chloride": {
+      "value": 58,
+      "qualifier": "exact"
+     },
+     "vitamin_a_iu": {
+      "value": 200,
+      "qualifier": "exact"
+     },
+     "vitamin_d_iu": {
+      "value": 41,
+      "qualifier": "exact"
+     },
+     "vitamin_e_iu": {
+      "value": 1.36,
+      "qualifier": "exact"
+     },
+     "vitamin_k": {
+      "value": 6.1,
+      "qualifier": "exact"
+     },
+     "vitamin_c": {
+      "value": 8.2,
+      "qualifier": "exact"
+     },
+     "vitamin_b1": {
+      "value": 54,
+      "qualifier": "exact"
+     },
+     "vitamin_b2": {
+      "value": 61,
+      "qualifier": "exact"
+     },
+     "niacin": {
+      "value": 0.68,
+      "qualifier": "exact"
+     },
+     "pantothenic_acid": {
+      "value": 0.34,
+      "qualifier": "exact"
+     },
+     "vitamin_b6": {
+      "value": 41,
+      "qualifier": "exact"
+     },
+     "folic_acid": {
+      "value": 10.9,
+      "qualifier": "exact"
+     },
+     "vitamin_b12": {
+      "value": 0.2,
+      "qualifier": "exact"
+     },
+     "biotin": {
+      "value": 2,
+      "qualifier": "exact"
+     },
+     "choline": {
+      "value": 16.3,
+      "qualifier": "exact"
+     },
+     "inositol": {
+      "value": 16.3,
+      "qualifier": "exact"
+     },
+     "carnitine": {
+      "value": 1.36,
+      "qualifier": "exact"
+     },
+     "taurine": {
+      "value": 4.1,
+      "qualifier": "exact"
+     },
+     "osmolality": {
+      "value": 300,
+      "qualifier": "exact"
+     },
+     "osmolarity": {
+      "value": 270,
+      "qualifier": "exact"
+     },
+     "water": {
+      "value": 89,
+      "qualifier": "exact"
+     }
+    }
+   }
+  },
+  {
+   "key": "pregestimil",
+   "label": "Pregestimil",
+   "type": "formula",
+   "inUse": true,
+   "verified": true,
+   "sourceNote": "Mead Johnson Canada product handbook (Nov 2024), Pregestimil A+",
+   "sourceUrl": "",
+   "values": {
+    "per_100ml": {
+     "energy_kcal": {
+      "value": 68,
+      "qualifier": "exact"
+     },
+     "energy_kj": {
+      "value": 280,
+      "qualifier": "exact"
+     },
+     "protein": {
+      "value": 1.89,
+      "qualifier": "exact"
+     },
+     "carbohydrate": {
+      "value": 6.9,
+      "qualifier": "exact"
+     },
+     "fat": {
+      "value": 3.8,
+      "qualifier": "exact"
+     },
+     "linoleic_acid": {
+      "value": 640,
+      "qualifier": "exact"
+     },
+     "alpha_linolenic_acid": {
+      "value": 64,
+      "qualifier": "exact"
+     },
+     "ara": {
+      "value": 23,
+      "qualifier": "exact"
+     },
+     "dha": {
+      "value": 11.5,
+      "qualifier": "exact"
+     },
+     "calcium": {
+      "value": 64,
+      "qualifier": "exact"
+     },
+     "phosphorus": {
+      "value": 35,
+      "qualifier": "exact"
+     },
+     "magnesium": {
+      "value": 5.4,
+      "qualifier": "exact"
+     },
+     "iron": {
+      "value": 1.22,
+      "qualifier": "exact"
+     },
+     "zinc": {
+      "value": 0.68,
+      "qualifier": "exact"
+     },
+     "manganese": {
+      "value": 16.9,
+      "qualifier": "exact"
+     },
+     "copper": {
+      "value": 51,
+      "qualifier": "exact"
+     },
+     "iodine": {
+      "value": 10.1,
+      "qualifier": "exact"
+     },
+     "selenium": {
+      "value": 1.89,
+      "qualifier": "exact"
+     },
+     "sodium": {
+      "value": 32,
+      "qualifier": "exact"
+     },
+     "potassium": {
+      "value": 74,
+      "qualifier": "exact"
+     },
+     "chloride": {
+      "value": 58,
+      "qualifier": "exact"
+     },
+     "vitamin_a_iu": {
+      "value": 240,
+      "qualifier": "exact"
+     },
+     "vitamin_d_iu": {
+      "value": 34,
+      "qualifier": "exact"
+     },
+     "vitamin_e_iu": {
+      "value": 2.7,
+      "qualifier": "exact"
+     },
+     "vitamin_k": {
+      "value": 8.1,
+      "qualifier": "exact"
+     },
+     "vitamin_c": {
+      "value": 8.1,
+      "qualifier": "exact"
+     },
+     "vitamin_b1": {
+      "value": 54,
+      "qualifier": "exact"
+     },
+     "vitamin_b2": {
+      "value": 61,
+      "qualifier": "exact"
+     },
+     "niacin": {
+      "value": 0.68,
+      "qualifier": "exact"
+     },
+     "pantothenic_acid": {
+      "value": 0.34,
+      "qualifier": "exact"
+     },
+     "vitamin_b6": {
+      "value": 41,
+      "qualifier": "exact"
+     },
+     "folic_acid": {
+      "value": 10.8,
+      "qualifier": "exact"
+     },
+     "vitamin_b12": {
+      "value": 0.2,
+      "qualifier": "exact"
+     },
+     "biotin": {
+      "value": 2,
+      "qualifier": "exact"
+     },
+     "choline": {
+      "value": 16.2,
+      "qualifier": "exact"
+     },
+     "inositol": {
+      "value": 11.5,
+      "qualifier": "exact"
+     },
+     "carnitine": {
+      "value": 1.35,
+      "qualifier": "exact"
+     },
+     "taurine": {
+      "value": 4.1,
+      "qualifier": "exact"
+     },
+     "osmolality": {
+      "value": 320,
+      "qualifier": "exact"
+     },
+     "osmolarity": {
+      "value": 290,
+      "qualifier": "exact"
+     },
+     "water": {
+      "value": 90,
+      "qualifier": "exact"
+     },
+     "mct_percent": {
+      "value": 55,
+      "qualifier": "exact"
+     }
+    }
+   }
+  },
+  {
+   "key": "ha1",
+   "label": "HA1",
+   "type": "formula",
+   "inUse": true,
+   "verified": true,
+   "sourceNote": "Product label photograph (ward, 2026-08-26). Also the fallback for unmatched feeds",
+   "sourceUrl": "",
+   "values": {
+    "per_100ml": {
+     "energy_kcal": {
+      "value": 67,
+      "qualifier": "exact"
+     },
+     "protein": {
+      "value": 1.3,
+      "qualifier": "exact"
+     },
+     "fat": {
+      "value": 3.4,
+      "qualifier": "exact"
+     },
+     "saturated_fat": {
+      "value": 1,
+      "qualifier": "exact"
+     },
+     "trans_fat": {
+      "value": 0,
+      "qualifier": "exact"
+     },
+     "linoleic_acid": {
+      "value": 538,
+      "qualifier": "exact"
+     },
+     "alpha_linolenic_acid": {
+      "value": 66,
+      "qualifier": "exact"
+     },
+     "carbohydrate": {
+      "value": 7.8,
+      "qualifier": "exact"
+     },
+     "sugars": {
+      "value": 7.8,
+      "qualifier": "exact"
+     },
+     "sodium": {
+      "value": 26,
+      "qualifier": "exact"
+     },
+     "water": {
+      "value": 90,
+      "qualifier": "exact"
+     },
+     "vitamin_a": {
+      "value": 67,
+      "qualifier": "exact"
+     },
+     "vitamin_d": {
+      "value": 0.9,
+      "qualifier": "exact"
+     },
+     "vitamin_e": {
+      "value": 1.1,
+      "qualifier": "exact"
+     },
+     "vitamin_k": {
+      "value": 5.2,
+      "qualifier": "exact"
+     },
+     "vitamin_c": {
+      "value": 9,
+      "qualifier": "exact"
+     },
+     "vitamin_b1": {
+      "value": 66,
+      "qualifier": "exact"
+     },
+     "vitamin_b2": {
+      "value": 164,
+      "qualifier": "exact"
+     },
+     "vitamin_b6": {
+      "value": 47,
+      "qualifier": "exact"
+     },
+     "vitamin_b12": {
+      "value": 0.14,
+      "qualifier": "exact"
+     },
+     "niacin": {
+      "value": 0.7,
+      "qualifier": "exact"
+     },
+     "folic_acid": {
+      "value": 11,
+      "qualifier": "exact"
+     },
+     "pantothenic_acid": {
+      "value": 0.6,
+      "qualifier": "exact"
+     },
+     "biotin": {
+      "value": 1.4,
+      "qualifier": "exact"
+     },
+     "choline": {
+      "value": 7.3,
+      "qualifier": "exact"
+     },
+     "inositol": {
+      "value": 4.2,
+      "qualifier": "exact"
+     },
+     "carnitine": {
+      "value": 1.7,
+      "qualifier": "exact"
+     },
+     "ash": {
+      "value": 0.3,
+      "qualifier": "exact"
+     },
+     "iron": {
+      "value": 0.7,
+      "qualifier": "exact"
+     },
+     "calcium": {
+      "value": 45,
+      "qualifier": "exact"
+     },
+     "phosphorus": {
+      "value": 26,
+      "qualifier": "exact"
+     },
+     "magnesium": {
+      "value": 6.7,
+      "qualifier": "exact"
+     },
+     "zinc": {
+      "value": 0.9,
+      "qualifier": "exact"
+     },
+     "copper": {
+      "value": 58,
+      "qualifier": "exact"
+     },
+     "manganese": {
+      "value": 12,
+      "qualifier": "exact"
+     },
+     "iodine": {
+      "value": 5.4,
+      "qualifier": "exact"
+     },
+     "potassium": {
+      "value": 76,
+      "qualifier": "exact"
+     },
+     "chloride": {
+      "value": 50,
+      "qualifier": "exact"
+     },
+     "selenium": {
+      "value": 2.1,
+      "qualifier": "exact"
+     },
+     "taurine": {
+      "value": 3.7,
+      "qualifier": "exact"
+     },
+     "nucleotides": {
+      "value": 1.9,
+      "qualifier": "exact"
+     },
+     "ara": {
+      "value": 7.5,
+      "qualifier": "exact"
+     },
+     "dha": {
+      "value": 7.5,
+      "qualifier": "exact"
+     },
+     "la_ala_ratio": {
+      "value": 8.2,
+      "qualifier": "exact"
+     },
+     "ca_p_ratio": {
+      "value": 1.7,
+      "qualifier": "exact"
+     }
+    }
+   }
+  },
+  {
+   "key": "ssc20",
+   "label": "SSC20",
+   "type": "formula",
+   "inUse": false,
+   "verified": false,
+   "sourceNote": "No longer used; kcal converted from kcal/oz, protein estimated",
+   "sourceUrl": "",
+   "values": {
+    "per_100ml": {
+     "energy_kcal": {
+      "value": 68,
+      "qualifier": "exact"
+     },
+     "protein": {
+      "value": 2.0,
+      "qualifier": "exact"
+     }
+    }
+   }
+  },
+  {
+   "key": "ssc24",
+   "label": "SSC24",
+   "type": "formula",
+   "inUse": false,
+   "verified": false,
+   "sourceNote": "No longer used; kcal converted from kcal/oz, protein estimated",
+   "sourceUrl": "",
+   "values": {
+    "per_100ml": {
+     "energy_kcal": {
+      "value": 81,
+      "qualifier": "exact"
+     },
+     "protein": {
+      "value": 2.4,
+      "qualifier": "exact"
+     }
+    }
+   }
+  },
+  {
+   "key": "ssc27",
+   "label": "SSC27",
+   "type": "formula",
+   "inUse": false,
+   "verified": false,
+   "sourceNote": "No longer used; kcal converted from kcal/oz, protein estimated",
+   "sourceUrl": "",
+   "values": {
+    "per_100ml": {
+     "energy_kcal": {
+      "value": 91,
+      "qualifier": "exact"
+     },
+     "protein": {
+      "value": 2.7,
+      "qualifier": "exact"
+     }
+    }
+   }
+  },
+  {
+   "key": "ssc30",
+   "label": "SSC30",
+   "type": "formula",
+   "inUse": false,
+   "verified": false,
+   "sourceNote": "No longer used; kcal converted from kcal/oz, protein estimated",
+   "sourceUrl": "",
+   "values": {
+    "per_100ml": {
+     "energy_kcal": {
+      "value": 101,
+      "qualifier": "exact"
+     },
+     "protein": {
+      "value": 3.0,
+      "qualifier": "exact"
+     }
+    }
+   }
+  },
+  {
+   "key": "d5w",
+   "label": "D5W",
+   "type": "dextrose",
+   "inUse": true,
+   "verified": true,
+   "sourceNote": "Arithmetic: 5 g/100 mL x 3.4 kcal/g",
+   "sourceUrl": "",
+   "values": {
+    "per_100ml": {
+     "energy_kcal": {
+      "value": 17,
+      "qualifier": "exact"
+     },
+     "carbohydrate": {
+      "value": 5,
+      "qualifier": "exact"
+     },
+     "protein": {
+      "value": 0,
+      "qualifier": "exact"
+     }
+    }
+   }
+  },
+  {
+   "key": "d10w",
+   "label": "D10W",
+   "type": "dextrose",
+   "inUse": true,
+   "verified": true,
+   "sourceNote": "Arithmetic: 10 g/100 mL x 3.4 kcal/g",
+   "sourceUrl": "",
+   "values": {
+    "per_100ml": {
+     "energy_kcal": {
+      "value": 34,
+      "qualifier": "exact"
+     },
+     "carbohydrate": {
+      "value": 10,
+      "qualifier": "exact"
+     },
+     "protein": {
+      "value": 0,
+      "qualifier": "exact"
+     }
+    }
+   }
+  },
+  {
+   "key": "hmf_aptamil",
+   "label": "Aptamil HMF",
+   "type": "fortifier",
+   "inUse": true,
+   "verified": true,
+   "sourceNote": "Aptamil Nutriprem Human Milk Fortifier data sheet",
+   "sourceUrl": "",
+   "values": {
+    "per_pack": {
+     "energy_kcal": {
+      "value": 4.31,
+      "qualifier": "exact"
+     },
+     "energy_kj": {
+      "value": 18.1,
+      "qualifier": "exact"
+     },
+     "protein": {
+      "value": 0.33,
+      "qualifier": "exact"
+     },
+     "whey": {
+      "value": 0.162,
+      "qualifier": "exact"
+     },
+     "casein": {
+      "value": 0.162,
+      "qualifier": "exact"
+     },
+     "carbohydrate": {
+      "value": 0.37,
+      "qualifier": "exact"
+     },
+     "sugars": {
+      "value": 0.02,
+      "qualifier": "exact"
+     },
+     "lactose": {
+      "value": 0.005,
+      "qualifier": "exact"
+     },
+     "fat": {
+      "value": 0.18,
+      "qualifier": "exact"
+     },
+     "saturated_fat": {
+      "value": 0.13,
+      "qualifier": "exact"
+     },
+     "mufa": {
+      "value": 0.033,
+      "qualifier": "exact"
+     },
+     "pufa": {
+      "value": 0.008,
+      "qualifier": "exact"
+     },
+     "dha": {
+      "value": 1.2,
+      "qualifier": "exact"
+     },
+     "ara": {
+      "value": 1.3,
+      "qualifier": "exact"
+     },
+     "fibre": {
+      "value": 0,
+      "qualifier": "exact"
+     },
+     "choline": {
+      "value": 0.19,
+      "qualifier": "exact"
+     },
+     "sodium": {
+      "value": 8.24,
+      "qualifier": "exact"
+     },
+     "potassium": {
+      "value": 5.75,
+      "qualifier": "exact"
+     },
+     "chloride": {
+      "value": 6.25,
+      "qualifier": "exact"
+     },
+     "calcium": {
+      "value": 17.3,
+      "qualifier": "exact"
+     },
+     "phosphorus": {
+      "value": 9.49,
+      "qualifier": "exact"
+     },
+     "magnesium": {
+      "value": 1.25,
+      "qualifier": "exact"
+     },
+     "zinc": {
+      "value": 0.15,
+      "qualifier": "exact"
+     },
+     "copper": {
+      "value": 10,
+      "qualifier": "exact"
+     },
+     "manganese": {
+      "value": 2,
+      "qualifier": "exact"
+     },
+     "selenium": {
+      "value": 0.44,
+      "qualifier": "exact"
+     },
+     "iodine": {
+      "value": 2.8,
+      "qualifier": "exact"
+     },
+     "vitamin_a": {
+      "value": 58.0,
+      "qualifier": "exact"
+     },
+     "vitamin_d": {
+      "value": 1.38,
+      "qualifier": "exact"
+     },
+     "vitamin_e": {
+      "value": 0.88,
+      "qualifier": "exact"
+     },
+     "vitamin_k": {
+      "value": 4.09,
+      "qualifier": "exact"
+     },
+     "vitamin_b1": {
+      "value": 30,
+      "qualifier": "exact"
+     },
+     "vitamin_b2": {
+      "value": 40,
+      "qualifier": "exact"
+     },
+     "niacin": {
+      "value": 0.57,
+      "qualifier": "exact"
+     },
+     "pantothenic_acid": {
+      "value": 0.19,
+      "qualifier": "exact"
+     },
+     "vitamin_b6": {
+      "value": 30,
+      "qualifier": "exact"
+     },
+     "folate": {
+      "value": 12.5,
+      "qualifier": "exact"
+     },
+     "folic_acid": {
+      "value": 7.5,
+      "qualifier": "exact"
+     },
+     "vitamin_b12": {
+      "value": 0.05,
+      "qualifier": "exact"
+     },
+     "biotin": {
+      "value": 0.62,
+      "qualifier": "exact"
+     },
+     "vitamin_c": {
+      "value": 2.97,
+      "qualifier": "exact"
+     },
+     "osmolality": {
+      "value": 110,
+      "qualifier": "exact"
+     },
+     "osmolarity": {
+      "value": 100,
+      "qualifier": "exact"
+     },
+     "prsl": {
+      "value": 114,
+      "qualifier": "exact"
+     },
+     "iron": {
+      "value": 0.005,
+      "qualifier": "max"
+     },
+     "fluoride": {
+      "value": 0.002,
+      "qualifier": "max"
+     },
+     "molybdenum": {
+      "value": 0.6,
+      "qualifier": "max"
+     },
+     "chromium": {
+      "value": 0.38,
+      "qualifier": "max"
+     }
+    }
+   }
+  },
+  {
+   "key": "hmf_nestle",
+   "label": "Nestle HMF",
+   "type": "fortifier",
+   "inUse": true,
+   "verified": true,
+   "sourceNote": "Nestle PreNAN Human Milk Fortifier, Hong Kong product page",
+   "sourceUrl": "https://shop.nestle.com.hk/products/nestle-prenan-human-milk-fortifier-72x1g",
+   "values": {
+    "per_pack": {
+     "energy_kcal": {
+      "value": 4.35,
+      "qualifier": "exact"
+     },
+     "energy_kj": {
+      "value": 18.2,
+      "qualifier": "exact"
+     },
+     "protein": {
+      "value": 0.36,
+      "qualifier": "exact"
+     },
+     "fat": {
+      "value": 0.18,
+      "qualifier": "exact"
+     },
+     "dha": {
+      "value": 1.37,
+      "qualifier": "exact"
+     },
+     "carbohydrate": {
+      "value": 0.32,
+      "qualifier": "exact"
+     },
+     "sodium": {
+      "value": 9.18,
+      "qualifier": "exact"
+     },
+     "potassium": {
+      "value": 12.1,
+      "qualifier": "exact"
+     },
+     "chloride": {
+      "value": 8.03,
+      "qualifier": "exact"
+     },
+     "calcium": {
+      "value": 18.9,
+      "qualifier": "exact"
+     },
+     "phosphorus": {
+      "value": 11.0,
+      "qualifier": "exact"
+     },
+     "magnesium": {
+      "value": 1.0,
+      "qualifier": "exact"
+     },
+     "manganese": {
+      "value": 1.52,
+      "qualifier": "exact"
+     },
+     "selenium": {
+      "value": 0.7,
+      "qualifier": "exact"
+     },
+     "iron": {
+      "value": 0.45,
+      "qualifier": "exact"
+     },
+     "iodine": {
+      "value": 3.17,
+      "qualifier": "exact"
+     },
+     "copper": {
+      "value": 10,
+      "qualifier": "exact"
+     },
+     "zinc": {
+      "value": 0.24,
+      "qualifier": "exact"
+     },
+     "vitamin_a": {
+      "value": 83.2,
+      "qualifier": "exact"
+     },
+     "vitamin_d": {
+      "value": 0.88,
+      "qualifier": "exact"
+     },
+     "vitamin_e": {
+      "value": 0.94,
+      "qualifier": "exact"
+     },
+     "vitamin_k": {
+      "value": 1.88,
+      "qualifier": "exact"
+     },
+     "vitamin_c": {
+      "value": 4.69,
+      "qualifier": "exact"
+     },
+     "vitamin_b1": {
+      "value": 40,
+      "qualifier": "exact"
+     },
+     "vitamin_b2": {
+      "value": 50,
+      "qualifier": "exact"
+     },
+     "niacin": {
+      "value": 0.35,
+      "qualifier": "exact"
+     },
+     "vitamin_b6": {
+      "value": 30,
+      "qualifier": "exact"
+     },
+     "folic_acid": {
+      "value": 9.38,
+      "qualifier": "exact"
+     },
+     "pantothenic_acid": {
+      "value": 0.16,
+      "qualifier": "exact"
+     },
+     "vitamin_b12": {
+      "value": 0.05,
+      "qualifier": "exact"
+     },
+     "biotin": {
+      "value": 0.82,
+      "qualifier": "exact"
+     },
+     "choline": {
+      "value": 2.02,
+      "qualifier": "exact"
+     },
+     "inositol": {
+      "value": 1.08,
+      "qualifier": "exact"
+     },
+     "taurine": {
+      "value": 0.47,
+      "qualifier": "exact"
+     },
+     "carnitine": {
+      "value": 0.62,
+      "qualifier": "exact"
+     }
+    }
+   }
+  },
+  {
+   "key": "bm_colostrum",
+   "label": "BM(colostrum)",
+   "type": "human_milk",
+   "inUse": true,
+   "verified": true,
+   "sourceNote": "Human milk composition reference, Colostrum (range of means/medians)",
+   "sourceUrl": "",
+   "values": {
+    "per_100ml": {
+     "energy_kcal": {
+      "value": 57.5,
+      "qualifier": "exact",
+      "min": 50,
+      "max": 65
+     },
+     "protein": {
+      "value": 2.4,
+      "qualifier": "exact",
+      "min": 1.8,
+      "max": 3.0
+     },
+     "lactose": {
+      "value": 5.55,
+      "qualifier": "exact",
+      "min": 5.1,
+      "max": 6.0
+     },
+     "fat": {
+      "value": 2.4,
+      "qualifier": "exact",
+      "min": 2.2,
+      "max": 2.6
+     },
+     "la_percent_fat": {
+      "value": 15.0,
+      "qualifier": "exact"
+     },
+     "ala_percent_fat": {
+      "value": 0.89,
+      "qualifier": "exact"
+     },
+     "ara_percent_fat": {
+      "value": 0.79,
+      "qualifier": "exact"
+     },
+     "epa_percent_fat": {
+      "value": 0.08,
+      "qualifier": "exact"
+     },
+     "dha_percent_fat": {
+      "value": 0.57,
+      "qualifier": "exact"
+     },
+     "sodium": {
+      "value": 47.5,
+      "qualifier": "exact",
+      "min": 40,
+      "max": 55
+     },
+     "potassium": {
+      "value": 65,
+      "qualifier": "exact"
+     },
+     "chloride": {
+      "value": 92.5,
+      "qualifier": "exact",
+      "min": 75,
+      "max": 110
+     },
+     "calcium": {
+      "value": 27.5,
+      "qualifier": "exact",
+      "min": 25,
+      "max": 30
+     },
+     "phosphorus": {
+      "value": 11.0,
+      "qualifier": "exact",
+      "min": 10,
+      "max": 12
+     },
+     "magnesium": {
+      "value": 3.1,
+      "qualifier": "exact",
+      "min": 2.8,
+      "max": 3.4
+     },
+     "zinc": {
+      "value": 0.375,
+      "qualifier": "exact",
+      "min": 0.25,
+      "max": 0.5
+     },
+     "copper": {
+      "value": 50,
+      "qualifier": "exact"
+     },
+     "vitamin_a": {
+      "value": 135,
+      "qualifier": "exact"
+     },
+     "vitamin_e": {
+      "value": 2.4,
+      "qualifier": "exact"
+     },
+     "choline": {
+      "value": 5.6,
+      "qualifier": "exact",
+      "min": 4.2,
+      "max": 7.0
+     }
+    }
+   }
+  },
+  {
+   "key": "bm_7_28d",
+   "label": "BM(7-28d)",
+   "type": "human_milk",
+   "inUse": true,
+   "verified": true,
+   "sourceNote": "Human milk composition reference, 7-28 days postnatal (range of means/medians)",
+   "sourceUrl": "",
+   "values": {
+    "per_100ml": {
+     "energy_kcal": {
+      "value": 70.0,
+      "qualifier": "exact",
+      "min": 65,
+      "max": 75
+     },
+     "protein": {
+      "value": 1.35,
+      "qualifier": "exact",
+      "min": 1.2,
+      "max": 1.5
+     },
+     "lactose": {
+      "value": 6.2,
+      "qualifier": "exact",
+      "min": 5.7,
+      "max": 6.7
+     },
+     "fat": {
+      "value": 3.25,
+      "qualifier": "exact",
+      "min": 3.0,
+      "max": 3.5
+     },
+     "la_percent_fat": {
+      "value": 12.5,
+      "qualifier": "exact"
+     },
+     "ala_percent_fat": {
+      "value": 0.86,
+      "qualifier": "exact"
+     },
+     "ara_percent_fat": {
+      "value": 0.61,
+      "qualifier": "exact"
+     },
+     "epa_percent_fat": {
+      "value": 0.13,
+      "qualifier": "exact"
+     },
+     "dha_percent_fat": {
+      "value": 0.57,
+      "qualifier": "exact"
+     },
+     "sodium": {
+      "value": 22.5,
+      "qualifier": "exact",
+      "min": 20,
+      "max": 25
+     },
+     "potassium": {
+      "value": 50.0,
+      "qualifier": "exact",
+      "min": 45,
+      "max": 55
+     },
+     "chloride": {
+      "value": 50.0,
+      "qualifier": "exact",
+      "min": 35,
+      "max": 65
+     },
+     "calcium": {
+      "value": 27.5,
+      "qualifier": "exact",
+      "min": 25,
+      "max": 30
+     },
+     "phosphorus": {
+      "value": 15.0,
+      "qualifier": "exact",
+      "min": 13,
+      "max": 17
+     },
+     "magnesium": {
+      "value": 3.0,
+      "qualifier": "exact",
+      "min": 2.8,
+      "max": 3.2
+     },
+     "zinc": {
+      "value": 0.335,
+      "qualifier": "exact",
+      "min": 0.2,
+      "max": 0.47
+     },
+     "copper": {
+      "value": 42.5,
+      "qualifier": "exact",
+      "min": 40,
+      "max": 45
+     },
+     "vitamin_a": {
+      "value": 240,
+      "qualifier": "exact"
+     },
+     "vitamin_e": {
+      "value": 1.2,
+      "qualifier": "exact"
+     },
+     "vitamin_b1": {
+      "value": 25,
+      "qualifier": "exact"
+     },
+     "vitamin_b12": {
+      "value": 0.1,
+      "qualifier": "exact"
+     }
+    }
+   }
+  },
+  {
+   "key": "bm_over_28d",
+   "label": "BM(>28d)",
+   "type": "human_milk",
+   "inUse": true,
+   "verified": true,
+   "sourceNote": "Human milk composition reference, >28 days postnatal (range of means/medians)",
+   "sourceUrl": "",
+   "values": {
+    "per_100ml": {
+     "energy_kcal": {
+      "value": 67.0,
+      "qualifier": "exact",
+      "min": 66,
+      "max": 68
+     },
+     "protein": {
+      "value": 1.05,
+      "qualifier": "exact",
+      "min": 0.9,
+      "max": 1.2
+     },
+     "lactose": {
+      "value": 6.3,
+      "qualifier": "exact",
+      "min": 5.8,
+      "max": 6.8
+     },
+     "fat": {
+      "value": 3.55,
+      "qualifier": "exact",
+      "min": 3.4,
+      "max": 3.7
+     },
+     "la_percent_fat": {
+      "value": 13.3,
+      "qualifier": "exact"
+     },
+     "ala_percent_fat": {
+      "value": 0.99,
+      "qualifier": "exact"
+     },
+     "ara_percent_fat": {
+      "value": 0.53,
+      "qualifier": "exact"
+     },
+     "epa_percent_fat": {
+      "value": 0.12,
+      "qualifier": "exact"
+     },
+     "dha_percent_fat": {
+      "value": 0.4,
+      "qualifier": "exact"
+     },
+     "sodium": {
+      "value": 19.0,
+      "qualifier": "exact",
+      "min": 18,
+      "max": 20
+     },
+     "potassium": {
+      "value": 50.0,
+      "qualifier": "exact",
+      "min": 45,
+      "max": 55
+     },
+     "chloride": {
+      "value": 42.5,
+      "qualifier": "exact",
+      "min": 35,
+      "max": 50
+     },
+     "calcium": {
+      "value": 27.5,
+      "qualifier": "exact",
+      "min": 25,
+      "max": 30
+     },
+     "phosphorus": {
+      "value": 14.0,
+      "qualifier": "exact",
+      "min": 12,
+      "max": 16
+     },
+     "magnesium": {
+      "value": 3.1,
+      "qualifier": "exact"
+     },
+     "iron": {
+      "value": 0.03,
+      "qualifier": "exact",
+      "min": 0.02,
+      "max": 0.04
+     },
+     "zinc": {
+      "value": 0.275,
+      "qualifier": "exact",
+      "min": 0.15,
+      "max": 0.4
+     },
+     "copper": {
+      "value": 31.0,
+      "qualifier": "exact",
+      "min": 22,
+      "max": 40
+     },
+     "selenium": {
+      "value": 1.5,
+      "qualifier": "exact",
+      "min": 1.2,
+      "max": 1.8
+     },
+     "manganese": {
+      "value": 0.4,
+      "qualifier": "exact"
+     },
+     "iodine": {
+      "value": 7.5,
+      "qualifier": "exact",
+      "min": 5,
+      "max": 10
+     },
+     "molybdenum": {
+      "value": 0.25,
+      "qualifier": "exact"
+     },
+     "vitamin_a": {
+      "value": 38.0,
+      "qualifier": "exact",
+      "min": 23,
+      "max": 53
+     },
+     "vitamin_d": {
+      "value": 0.1125,
+      "qualifier": "exact",
+      "min": 0.025,
+      "max": 0.2
+     },
+     "vitamin_e": {
+      "value": 0.405,
+      "qualifier": "exact",
+      "min": 0.32,
+      "max": 0.49
+     },
+     "vitamin_k": {
+      "value": 0.225,
+      "qualifier": "exact",
+      "min": 0.2,
+      "max": 0.25
+     },
+     "vitamin_c": {
+      "value": 6.0,
+      "qualifier": "exact",
+      "min": 3.0,
+      "max": 9.0
+     },
+     "vitamin_b1": {
+      "value": 14.0,
+      "qualifier": "exact",
+      "min": 7.0,
+      "max": 21
+     },
+     "vitamin_b2": {
+      "value": 45.0,
+      "qualifier": "exact",
+      "min": 30,
+      "max": 60
+     },
+     "vitamin_b6": {
+      "value": 19.5,
+      "qualifier": "exact",
+      "min": 13,
+      "max": 26
+     },
+     "niacin": {
+      "value": 0.225,
+      "qualifier": "exact",
+      "min": 0.18,
+      "max": 0.27
+     },
+     "pantothenic_acid": {
+      "value": 0.25,
+      "qualifier": "exact"
+     },
+     "biotin": {
+      "value": 0.5,
+      "qualifier": "exact"
+     },
+     "folate": {
+      "value": 5.85,
+      "qualifier": "exact",
+      "min": 3.2,
+      "max": 8.5
+     },
+     "vitamin_b12": {
+      "value": 0.075,
+      "qualifier": "exact",
+      "min": 0.03,
+      "max": 0.12
+     },
+     "carnitine": {
+      "value": 0.85,
+      "qualifier": "exact",
+      "min": 0.6,
+      "max": 1.1
+     },
+     "choline": {
+      "value": 15.5,
+      "qualifier": "exact",
+      "min": 14,
+      "max": 17
+     }
+    }
+   }
+  }
+ ]
+}
