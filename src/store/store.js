@@ -7,25 +7,28 @@ const store = createStore({
     route: {}
   },
   mutations: {
-    // load from firebase database and push into state
+    // load from API snapshot and push into state
     setSnapshot(state, snapshot) {
+      snapshot = snapshot || {}
       state.snapshot = snapshot
       state.patientList = []
       for (var key in snapshot) {
         let waterMeterData = []
-        for (var dkey in snapshot[key].watermeterData) {
+        const patientWatermeterData = snapshot[key].watermeterData || {}
+        for (var dkey in patientWatermeterData) {
           let newInstance = {
             dkey: dkey,
-            date: snapshot[key].watermeterData[dkey].date,
-            bw: snapshot[key].watermeterData[dkey].bw,
-            bw_measure: snapshot[key].watermeterData[dkey].bw_measure,
-            note: snapshot[key].watermeterData[dkey].note,
-            wm: snapshot[key].watermeterData[dkey].wm,
-            pn: snapshot[key].watermeterData[dkey].pn,
-            dex: snapshot[key].watermeterData[dkey].pn.glu_conc,
-            active: snapshot[key].watermeterData[dkey].active,
-            lastUpdate: snapshot[key].watermeterData[dkey].lastUpdate,
-            updateBy: snapshot[key].watermeterData[dkey].updateBy
+            date: patientWatermeterData[dkey].date,
+            bw: patientWatermeterData[dkey].bw,
+            bw_measure: patientWatermeterData[dkey].bw_measure,
+            note: patientWatermeterData[dkey].note,
+            wm: patientWatermeterData[dkey].wm || {},
+            pn: patientWatermeterData[dkey].pn || {},
+            dex: (patientWatermeterData[dkey].pn || {}).glu_conc,
+            active: patientWatermeterData[dkey].active,
+            lastUpdate: patientWatermeterData[dkey].lastUpdate,
+            updateBy: patientWatermeterData[dkey].updateBy,
+            version: patientWatermeterData[dkey].version
           }
           
           if (!('heparin_perML' in newInstance.pn)){
@@ -33,6 +36,12 @@ const store = createStore({
           }
           if (!('heparin_prescribe' in newInstance.pn)){
             newInstance.pn.heparin_prescribe = ""
+          }
+          if (!('zinc_perKg' in newInstance.pn)){
+            newInstance.pn.zinc_perKg = ""
+          }
+          if (!('zinc_prescribe' in newInstance.pn)){
+            newInstance.pn.zinc_prescribe = ""
           }
 
           waterMeterData.push(newInstance)
@@ -44,8 +53,10 @@ const store = createStore({
         let updateBy = snapshot[key].updateBy
         let lastUpdate = snapshot[key].lastUpdate
         if (waterMeterData.length > 0) {
-          updateBy = waterMeterData[0].updateBy
-          lastUpdate = waterMeterData[0].lastUpdate
+          const latest = waterMeterData.reduce((a, b) =>
+            (b.lastUpdate || '') > (a.lastUpdate || '') ? b : a)
+          updateBy = latest.updateBy
+          lastUpdate = latest.lastUpdate
         }
 
         state.patientList.push({
@@ -55,32 +66,16 @@ const store = createStore({
           bedno: snapshot[key].bedno,
           active: snapshot[key].active,
           birthdate: snapshot[key].birthdate,
+          birthWeight: snapshot[key].birthWeight,
+          birthWeightUnknown: snapshot[key].birthWeightUnknown,
           ga_day: snapshot[key].ga_day,
           ga_week: snapshot[key].ga_week,
           lastUpdate: lastUpdate,
           updateBy: updateBy,
           number: waterMeterData.length,
           watermeterData: waterMeterData,
+          version: snapshot[key].version,
           pkey: key
-        })
-        state.patientList = state.patientList.sort((a, b) => {
-          if (a.bedno === b.bedno) {
-            return new Date(b.lastUpdate) - new Date(a.lastUpdate)
-          }
-
-          let numA = a.bedno.match(/\d+/)
-          if (numA) {numA = numA[0]}else{numA=999}
-          let numB = b.bedno.match(/\d+/)
-          if (numB) {numB = numB[0]}else{numB=999}
-
-          if (numA && !numB) {
-            return true
-          } else if (!numA && numB) {
-            return false
-          } else if (numA && numB) {
-            return Number(numA) - Number(numB)
-          }
-          return a.bedno - b.bedno
         })
       }
     },

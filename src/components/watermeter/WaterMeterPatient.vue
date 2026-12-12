@@ -10,15 +10,14 @@
                 <div class="titles">
                   <div class="inline lg date" v-html="parseDate(i.date)"></div>
                   <div class="inline sm bw">{{parseBW(i.bw_measure)}}</div>
-                  <button class="close" v-on:click="deleteData(i.dkey) ">
-                    <span aria-hidden="true">&times;</span>
-                  </button>
+                  <button type="button" class="btn-close" aria-label="刪除此日資料"
+                    v-on:click="deleteData(i.dkey)"></button>
                 </div>
                 <div class="badges">
-                  <span class="badge" :class="[i.pn.pn_desired>0?'badge-primary':'badge-light, text-light-grey']">D{{parseDex(i.dex)?parseDex(i.dex):'_'}}W</span>
-                  <span class="badge" :class="[i.wm.lipid_perKg>0?'badge-warning':'badge-light, text-light-grey']">Lipid</span>
-                  <span class="badge" :class="[i.pn.k_perKg>0?'badge-success':'badge-light, text-light-grey']">K</span>
-                  <span class="badge" :class="[i.pn.ca_perKg>0?'badge-danger':'badge-light, text-light-grey']">Ca</span>
+                  <span class="badge" :class="[i.pn.pn_desired>0?'text-bg-primary':'text-bg-light text-light-grey']">D{{parseDex(i.dex)?parseDex(i.dex):'_'}}W</span>
+                  <span class="badge" :class="[i.wm.lipid_perKg>0?'text-bg-warning':'text-bg-light text-light-grey']">Lipid</span>
+                  <span class="badge" :class="[i.pn.k_perKg>0?'text-bg-success':'text-bg-light text-light-grey']">K</span>
+                  <span class="badge" :class="[i.pn.ca_perKg>0?'text-bg-danger':'text-bg-light text-light-grey']">Ca</span>
                 </div>
               </div>
 
@@ -28,21 +27,17 @@
       </div>
     </div>
 
-    <div class="patient-tracker" v-show="!dkeyExist">
+    <div class="patient-tracker" :class="{'chart-mode': isChartShow}" v-show="!dkeyExist">
       <div id="patient-data" class="px-2">
         <div class="text-center mt-3">
           <h5>病人資料</h5>
         </div>
         <div class="input-group input-group-sm my-1">
-          <div class="input-group-prepend">
-            <span class="input-group-text" id="inputGroup-sizing-sm">床號</span>
-          </div>
+          <span class="input-group-text" id="inputGroup-sizing-sm">床號</span>
           <input type="text" class="form-control" v-model="patientData.bedno">
         </div>
         <div class="input-group input-group-sm my-1">
-          <div class="input-group-prepend">
-            <span class="input-group-text" id="inputGroup-sizing-sm">名稱</span>
-          </div>
+          <span class="input-group-text" id="inputGroup-sizing-sm">名稱</span>
           <input type="text" class="form-control" v-model="patientData.name">
         </div>
         <div id="gender-button-container">
@@ -54,26 +49,41 @@
           </label>
         </div>
         <div class="input-group input-group-sm my-1">
-          <div class="input-group-prepend">
-            <span class="input-group-text" id="inputGroup-sizing-sm">病歷號</span>
-          </div>
+          <span class="input-group-text" id="inputGroup-sizing-sm">病歷號</span>
           <input type="text" class="form-control" v-model="patientData.hisid">
         </div>
         <div class="input-group input-group-sm my-1">
-          <div class="input-group-prepend">
-            <span class="input-group-text" id="inputGroup-sizing-sm">生日</span>
-          </div>
+          <span class="input-group-text" id="inputGroup-sizing-sm">生日</span>
           <input type="date" class="form-control" v-model="patientData.birthdate">
         </div>
         <div class="input-group input-group-sm my-1">
-          <div class="input-group-prepend">
-            <span class="input-group-text" id="inputGroup-sizing-sm">GA</span>
-          </div>
+          <span class="input-group-text" id="inputGroup-sizing-sm">GA</span>
           <input type="number" step="1" min="20" max="43" class="form-control" v-model="patientData.ga_week">
-          <div class="input-group-prepend">
-            <span class="input-group-text" id="inputGroup-sizing-sm">+</span>
-          </div>
+          <span class="input-group-text" id="inputGroup-sizing-sm">+</span>
           <input type="number" step="1" min="0" max="6" class="form-control" v-model="patientData.ga_day">
+        </div>
+        <div class="input-group input-group-sm my-1">
+          <span class="input-group-text" id="inputGroup-sizing-sm">出生體重</span>
+          <input
+            type="number"
+            step="5"
+            min="0"
+            form="novalidatedform"
+            class="form-control"
+            :disabled="patientData.birthWeightUnknown"
+            v-model="patientData.birthWeight"
+          >
+          <span class="input-group-text" id="inputGroup-sizing-sm">g</span>
+        </div>
+        <div class="birth-weight-line">
+          <label class="birth-weight-unknown">
+            <input type="checkbox" v-model="patientData.birthWeightUnknown">
+            <span>出生體重未知</span>
+          </label>
+          <span
+            class="badge birth-weight-badge"
+            v-if="birthWeightClass"
+          >{{birthWeightClass}}</span>
         </div>
         <div class="text-center mt-3">
           <button type="button" tabindex="-1" class="patient-data-btn" v-bind:class="[dataChanged?'changed':'']" v-on:click="savePatientData">儲存</button>
@@ -129,17 +139,8 @@
           </div>
         </div>
         <div id="chart-container" v-show="isChartShow">
-          <div class="chart-col-left">
-            <growth-chart></growth-chart>
-          </div>
           <div class="chart-col-right">
-            <volume-chart class="chart"></volume-chart>
-            <!-- <div class="chart">
-              <div class="title">GIR(ml/kg/min)</div>
-            </div>
-            <div class="chart">
-              <div class="title">電解質</div>
-            </div> -->
+            <volume-chart></volume-chart>
           </div>
         </div>
       </div>
@@ -150,21 +151,40 @@
 </template>
 
 <script>
-import firebase from 'firebase/compat/app'
-import 'firebase/compat/auth'
-import 'firebase/compat/database'
 import util from "@/util";
-import $ from "jquery";
-import $$ from "jquery-mousewheel";
-import Chart from "chart.js/auto";
-import GrowthChart from "./chart/GrowthChart.vue";
 import VolumeChart from "./chart/VolumeChart.vue";
+import { getCurrentUserId, isReadOnlyUser } from "@/services/authService";
+import {
+  addWaterMeterData,
+  deleteWaterMeterData,
+  isVersionConflict,
+  refreshPatients,
+  updatePatient
+} from "@/services/watermeterService";
+import { confirmDialog } from "@/services/confirmDialog";
 
-let database;
+const WHEEL_SCALE = { 0: 0.3, 1: 10, 2: 30 };
+
+function bindHorizontalWheel(element) {
+  if (!element) {
+    return null;
+  }
+
+  const handler = event => {
+    if (Math.abs(event.deltaX) > Math.abs(event.deltaY)) {
+      return;
+    }
+    element.scrollLeft += event.deltaY * (WHEEL_SCALE[event.deltaMode] || 0.3);
+    event.preventDefault();
+  };
+
+  element.addEventListener("wheel", handler, { passive: false });
+  return () => element.removeEventListener("wheel", handler);
+}
+
 export default {
   name: "watermeterPatient",
   components: {
-    GrowthChart,
     VolumeChart
   },
   props: { showchart: Boolean },
@@ -177,6 +197,8 @@ export default {
         hisid: "",
         bedno: "",
         birthdate: "",
+        birthWeight: "",
+        birthWeightUnknown: false,
         ga_week: "",
         ga_day: "",
         active: ""
@@ -185,10 +207,13 @@ export default {
       newData: "",
       lastUpdate: "",
       updateBy: "",
+      baseVersion: null,
       patientImage: {
         name: "",
         hisid: "",
         bedno: "",
+        birthWeight: "",
+        birthWeightUnknown: false,
         active: ""
       }
     };
@@ -196,19 +221,19 @@ export default {
   methods: {
     addData: function() {
       let vm = this;
-      let currentUser = firebase.auth().currentUser.email.split("@")[0];
-      if(currentUser=="phar.vghtpe"){
+      let currentUser = getCurrentUserId();
+      if(isReadOnlyUser()){
         alert("您的帳號無儲存/修改權限!")
-        return 
+        return
       }
-      database = firebase.database();
-      let PatientRef = database.ref(
-        "/watermeter/" + vm.$route.params.pkey + "/watermeterData/"
-      );
-      let dkey = PatientRef.push({
-        //初始WM資料
+      let patient = vm.$store.getters.currentPatient || {};
+      let firstRecord = !vm.watermeterData.length;
+      let birthWeight =
+        firstRecord && !patient.birthWeightUnknown ? patient.birthWeight || "" : "";
+
+      addWaterMeterData(vm.$route.params.pkey, {
         bw: "",
-        bw_measure: "",
+        bw_measure: birthWeight,
         date: util.getToday(),
         dex: 0,
         note: "",
@@ -220,7 +245,9 @@ export default {
           feed_type: "",
           feed_amount: "",
           feed_freq: "",
+          feed_freq_total: "",
           feed_total: "",
+          feedVolume: "",
           continuousVolume: "",
           bolusVolume: "",
           lipid_perKg: "",
@@ -264,6 +291,8 @@ export default {
           te_prescribe: "",
           lyop_perKg: 0.25,
           lyop_prescribe: "",
+          zinc_perKg: "",
+          zinc_prescribe: "",
           heparin_perML: "",
           heparin_prescribe: "",
           pn_summary_volume: "-",
@@ -276,23 +305,13 @@ export default {
       vm.savePatientData();
     },
     deleteData: function(dkey) {
-      let currentUser = firebase.auth().currentUser.email.split("@")[0];
-      if(currentUser=="phar.vghtpe"){
+      if(isReadOnlyUser()){
         alert("您的帳號無儲存/修改權限!")
-        return 
+        return
       }
-      let vm = this;
       let r = confirm("確定要刪除此筆水表(無法復原)?");
       if (r == true) {
-        database = firebase.database();
-        let deleteRef = database.ref(
-          "/watermeter/" +
-            this.$route.params.pkey +
-            "/watermeterData/" +
-            dkey +
-            "/"
-        );
-        deleteRef.remove();
+        deleteWaterMeterData(this.$route.params.pkey, dkey);
       }
     },
     loadPatientData: function() {
@@ -301,7 +320,6 @@ export default {
       if (!patient) {
         return;
       }
-      //複製至patientData & image
       let patientData = vm.patientData;
       let patientImage = vm.patientImage;
 
@@ -313,36 +331,71 @@ export default {
       patientImage.birthdate = patientData.birthdate = patient.birthdate;
       patientImage.ga_week = patientData.ga_week = patient.ga_week;
       patientImage.ga_day = patientData.ga_day = patient.ga_day;
+      patientImage.birthWeight = patientData.birthWeight = patient.birthWeight || "";
+      patientImage.birthWeightUnknown = patientData.birthWeightUnknown =
+        Boolean(patient.birthWeightUnknown);
       vm.lastUpdate = patient.lastUpdate;
       if (!patient.birthdate) {
-        $("input[type=date]").val("");
+        document
+          .querySelectorAll("input[type=date]")
+          .forEach(input => { input.value = ""; });
       }
       vm.updateBy = patient.updateBy;
+      vm.baseVersion = patient.version;
       vm.watermeterData = patient.watermeterData;
       vm.draw();
     },
     savePatientData: function() {
       let vm = this;
-      let currentUser = firebase.auth().currentUser.email.split("@")[0];
-      if(currentUser=="phar.vghtpe"){
+      let currentUser = getCurrentUserId();
+      if(isReadOnlyUser()){
         alert("您的帳號無儲存/修改權限!")
-        return 
+        return
       }
-      database = firebase.database();
-      let saveRef = database.ref("/watermeter/" + this.$route.params.pkey);
       let patientData = vm.patientData;
-      saveRef.update({
+      let pkey = this.$route.params.pkey;
+      let saved = {
         bedno: patientData.bedno,
         hisid: patientData.hisid,
         name: patientData.name,
         gender: patientData.gender,
         active: patientData.active,
         birthdate: patientData.birthdate,
+        birthWeight: patientData.birthWeightUnknown ? "" : patientData.birthWeight,
+        birthWeightUnknown: patientData.birthWeightUnknown,
         ga_week: patientData.ga_week,
         ga_day: patientData.ga_day,
         lastUpdate: util.getNow(),
         updateBy: currentUser
-      });
+      };
+      let persist = function(baseVersion) {
+        return updatePatient(pkey, saved, baseVersion);
+      };
+
+      persist(vm.baseVersion)
+        .catch(function(error) {
+          if (!isVersionConflict(error)) {
+            throw error;
+          }
+          return confirmDialog("此筆已被他人修改，是否覆蓋？").then(function(overwrite) {
+            if (overwrite) {
+              return persist(null);
+            }
+            vm.giveUpChange();
+            return refreshPatients().then(function() {
+              vm.loadPatientData();
+              return null;
+            });
+          });
+        })
+        .then(function(result) {
+          if (result) {
+            vm.baseVersion = result.version;
+          }
+        })
+        .catch(function(error) {
+          alert("儲存失敗：" + (error.message || "，請重試或聯繫維護者"));
+        });
       vm.loadPatientData();
     },
     giveUpChange: function() {
@@ -357,6 +410,8 @@ export default {
       patientData.birthdate = patientImage.birthdate;
       patientData.ga_week = patientImage.ga_week;
       patientData.ga_day = patientImage.ga_day;
+      patientData.birthWeight = patientImage.birthWeight;
+      patientData.birthWeightUnknown = patientImage.birthWeightUnknown;
     },
     parseSelected(input) {
       return input.dkey == this.$route.params.dkey;
@@ -408,19 +463,24 @@ export default {
     toggleChart() {
       let vm = this;
       vm.isChartShow = !vm.isChartShow;
-      if (vm.isChartShow) {
-        vm.draw();
-      }
     },
     draw() {
       let vm = this;
-      GrowthChart.methods.render(vm.patientData, vm.watermeterData);
-      VolumeChart.methods.render(vm.patientData, vm.watermeterData);
-      // renderChart();
-      // updateChart(vm.patientData, vm.watermeterData);
+      if (!vm.showchart) {
+        return;
+      }
+      vm.$nextTick(() => {
+        VolumeChart.methods.render(vm.patientData, vm.watermeterData);
+      });
     }
   },
   computed: {
+    birthWeightClass() {
+      if (this.patientData.birthWeightUnknown) {
+        return "";
+      }
+      return util.getBirthWeightClass(this.patientData.birthWeight);
+    },
     dataChanged: function() {
       let vm = this;
       let patientData = vm.patientData;
@@ -449,6 +509,14 @@ export default {
     }
   },
   watch: {
+    showchart: {
+      handler(visible) {
+        if (visible) {
+          this.draw();
+        }
+      },
+      flush: "post"
+    },
     $route() {
       this.loadPatientData();
     },
@@ -460,14 +528,14 @@ export default {
   },
   mounted() {
     this.loadPatientData();
-    $("#data-card-container").mousewheel(function(event, delta) {
-      this.scrollLeft -= delta * 30;
-      event.preventDefault();
-    });
-    $("#table-outer").mousewheel(function(event, delta) {
-      this.scrollLeft -= delta * 30;
-      event.preventDefault();
-    });
+    this.wheelCleanups = [
+      bindHorizontalWheel(document.getElementById("data-card-container")),
+      bindHorizontalWheel(document.getElementById("table-outer"))
+    ];
+  },
+  beforeUnmount() {
+    (this.wheelCleanups || []).forEach(cleanup => cleanup && cleanup());
+    this.wheelCleanups = [];
   }
 };
 </script>

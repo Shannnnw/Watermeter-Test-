@@ -1,0 +1,42 @@
+# WaterMeter / NICUTPNCalculator 的 systemd unit。
+#
+# 安裝：
+#   sudo cp deploy/watermeter.service /etc/systemd/system/
+#   sudo systemctl daemon-reload && sudo systemctl enable --now watermeter
+#
+# 前置作業（只需做一次）：
+#   sudo useradd --system --no-create-home --shell /usr/sbin/nologin watermeter
+#   sudo chown shannn:watermeter /opt/watermeter/.env
+#   sudo chmod 640 /opt/watermeter/.env
+#
+# 專案目錄維持由部署者（人類帳號）擁有，服務帳號只需唯讀：
+# 伺服器不寫入檔案系統，dist/ 與 node_modules/ 預設就是 644/755。
+
+[Unit]
+Description=WaterMeter Node.js service
+After=network.target mysql.service
+
+[Service]
+Type=simple
+
+User=watermeter
+Group=watermeter
+
+WorkingDirectory=/opt/watermeter
+
+ExecStart=/usr/bin/node server/index.js
+
+Environment=NODE_ENV=production
+Restart=always
+RestartSec=5
+
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+
+[Install]
+WantedBy=multi-user.target

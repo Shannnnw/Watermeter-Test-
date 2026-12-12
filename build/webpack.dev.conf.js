@@ -13,8 +13,9 @@ const HOST = process.env.HOST
 const PORT = process.env.PORT && Number(process.env.PORT)
 
 const devWebpackConfig = merge(baseWebpackConfig, {
+  mode: 'development',
   module: {
-    rules: utils.styleLoaders({ sourceMap: config.dev.cssSourceMap, usePostCSS: true })
+    rules: utils.styleLoaders({ sourceMap: config.dev.cssSourceMap })
   },
   // cheap-module-eval-source-map is faster for development
   devtool: config.dev.devtool,
@@ -27,6 +28,13 @@ const devWebpackConfig = merge(baseWebpackConfig, {
     compress: true,
     host: HOST || config.dev.host,
     port: PORT || config.dev.port,
+    proxy: [
+      {
+        context: ['/api'],
+        target: process.env.API_PROXY_TARGET || 'http://localhost:3000',
+        changeOrigin: true
+      }
+    ],
     open: config.dev.autoOpenBrowser,
     client: {
       logging: 'warn',

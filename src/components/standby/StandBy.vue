@@ -5,6 +5,11 @@
             <div class="title">
                 <h4>保溫箱進產房 Checklist</h4>
             </div>
+            <div class="input sex">
+                <div>性別</div>
+                <label><input type="radio" value="male" v-model="sex">男</label>
+                <label><input type="radio" value="female" v-model="sex">女</label>
+            </div>
             <div class="input ga">
                 <div>週數(wk)</div>
                 <input type="number" step="1" min="22" max="43" id="gawk" v-model="gawk"> +
@@ -41,7 +46,7 @@
                         </div>
                         <div class="item" :class="{disable:item.stylet}">
                             <input id="stylet" type="checkbox" class="checkbox" v-model="item.stylet">
-                            <label for="stylet">灰色細Stylet</label>
+                            <label for="stylet">藍色細Stylet</label>
                         </div>
                         <div class="item" :class="{disable:item.skin}">
                             <input id="skin" type="checkbox" class="checkbox" v-model="item.skin">
@@ -112,7 +117,7 @@
                 <div class="block-container">
                     <div class="block chart">
                         <div class="chart-outer">
-                            <canvas id="bwchart" width="300" height="200"></canvas>
+                            <canvas id="bwchart"></canvas>
                         </div>
                         <div class="percentile">
                             <div class="font-small">BW percentile</div>

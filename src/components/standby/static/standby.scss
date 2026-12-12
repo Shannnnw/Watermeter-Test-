@@ -35,7 +35,7 @@ label {
         padding: 0px;
         &:focus {
             outline: none;
-            box-shadow: 0px 0px 2px rgb(134, 199, 253);
+            box-shadow: 0px 0px 2px var(--m-blue-soft);
         }
     }
     .input.ga input {
@@ -45,6 +45,12 @@ label {
     .input.bw input {
         width: 80px;
         padding-left: 10px;
+    }
+    .input.sex label {
+        margin: 0 4px;
+        input {
+            margin-right: 2px;
+        }
     }
     &>button {
         margin-left: 30px;
@@ -69,7 +75,7 @@ label {
             justify-content: center;
             .block {
                 border: 1px solid lightgray;
-                background-color: rgb(229, 240, 228);
+                background-color: var(--m-sage-pale);
                 border-radius: 10px;
                 flex-grow: 1;
                 margin: 5px;
@@ -94,9 +100,22 @@ label {
                 padding-top: 10px;
                 padding-left: 20px;
                 padding-bottom: 10px;
+
+                .chart-outer {
+                    position: relative;
+                    flex: 1 1 0;
+                    min-width: 0;
+                    height: 200px;
+                    overflow: hidden;
+
+                    >canvas {
+                        display: block;
+                    }
+                }
+
                 .percentile {
-                    flex-basis: 100px;
-                    flex-grow: 1;
+                    flex: 0 0 auto;
+                    min-width: 100px;
                 }
             }
             .block.endo {
@@ -161,7 +180,7 @@ label {
         }
     }
     .bottom-block {
-        background-color: rgb(229, 240, 228);
+        background-color: var(--m-sage-pale);
         margin-top: 5px;
         padding: 5px;
         padding-top: 15px;
@@ -195,8 +214,8 @@ input[type="checkbox"].checkbox {
     outline: 0px;
     margin-right: 5px;
     appearance: none;
-    background-color: #fafafa;
-    border: 1px solid #cacaca;
+    background-color: var(--m-surface);
+    border: 1px solid var(--m-border);
     font-size: 14px;
     height: 25px;
     width: 25px;
@@ -209,7 +228,7 @@ input[type="checkbox"].checkbox {
         box-shadow: 1px 2px rgba(0, 0, 0, 0.05), inset 0px -1px 3px rgba(0, 0, 0, 0.1);
     }
     &:checked {
-        border: 1px solid #adb8c0;
+        border: 1px solid var(--m-blue-deep);
         box-shadow: 1px 2px rgba(0, 0, 0, 0.05), inset 0px -15px 10px -12px rgba(0, 0, 0, 0.05), inset 15px 10px -12px rgba(255, 255, 255, 0.1);
         &:after {
             position: absolute;

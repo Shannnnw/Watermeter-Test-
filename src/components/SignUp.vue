@@ -9,8 +9,7 @@
 </template>
 
 <script>
-import firebase from 'firebase/compat/app'
-import 'firebase/compat/auth'
+import { signUp } from '@/services/authService'
 export default {
   name: 'signup',
   data: function () {
@@ -21,7 +20,7 @@ export default {
   },
   methods: {
     signUp: function () {
-      firebase.auth().createUserWithEmailAndPassword(this.email, this.password).then(
+      signUp(this.email, this.password).then(
         function (user) {
           console.log('accout created')
         },

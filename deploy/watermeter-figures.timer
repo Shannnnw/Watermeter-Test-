@@ -1,0 +1,12 @@
+[Unit]
+Description=每天 01:00 重產去識別化頁的統計圖
+
+[Timer]
+OnCalendar=*-*-* 01:00:00
+
+Persistent=true
+
+RandomizedDelaySec=120
+
+[Install]
+WantedBy=timers.target
